@@ -1,16 +1,40 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Enemy : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float maxHealth = 100;
+    private float currentHealth;
+    [SerializeField] private Image healthImage;
+    
+   
+    public EnemySpawner spawnerTarget;
+    private void Start()
     {
-        
+        currentHealth = maxHealth;
+        UpdateHealthUI();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        currentHealth = maxHealth;
+        UpdateHealthUI();
+    }
+
+    public void Damage(float damage)
+    {
+        currentHealth -= damage;
+       
+        if (currentHealth <= 0)
+        {
+            spawnerTarget.EnemyKilled();
+            ObjectPoolController.Instance.ReturnEnemyToPool(gameObject);
+        }
+        UpdateHealthUI();
+    }
+
+    private void UpdateHealthUI()
+    {
+        healthImage.fillAmount = currentHealth / maxHealth;
     }
 }

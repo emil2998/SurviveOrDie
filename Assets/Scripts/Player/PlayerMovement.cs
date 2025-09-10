@@ -14,7 +14,6 @@ public class PlayerMovement : MonoBehaviour
 
     private float currentMovementSpeed;
     private bool wantsToRun;
-    //probably later gonna be needed for animations
     public bool IsRunning { get; private set; }
 
     private Vector2 moveInput;
@@ -25,13 +24,11 @@ public class PlayerMovement : MonoBehaviour
 
     private CharacterController characterController;
     private Animations animations;
-   // private PlayerControls inputActions;
 
     private MouseLook mouseLook;
 
     private void Awake()
     {
-        //inputActions = new PlayerControls();
         characterController = GetComponentInParent<CharacterController>();
         mouseLook = GetComponent<MouseLook>();
         animations = GetComponent<Animations>();
@@ -46,9 +43,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        //this 2 methods are combined into better CalculateMovementSpeed() method
-       // PlayerRunning();
-        //IfPlayerAimingSpeedChange();
         CalculateMovementSpeed();
         PlayerMove();
         UpdateAnimations();
@@ -140,34 +134,4 @@ public class PlayerMovement : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * -1f * gravity);
         }
     }
-
-    /*
-    private void PlayerRunning()
-    {
-        if (characterController.isGrounded && wantsToRun && !mouseLook.IsAiming && moveInput.y >= 0.7f)
-        {
-            currentMovementSpeed = runningSpeed;
-            IsRunning = true;
-        }
-        else
-        {
-            IsRunning = false;
-            currentMovementSpeed = walkingSpeed;
-        }
-    }*/
-
-
-    /*
-    private void IfPlayerAimingSpeedChange()
-    {
-        if (mouseLook.IsAiming)
-        {
-            currentMovementSpeed = aimingSpeed;
-        }
-        //needed else if statement so that we dont accidentaly block running speed beacuse this is in Update together with PlayerRunning() that conflicts with this in this statements without this check
-        else if(!wantsToRun)
-        {
-            currentMovementSpeed = walkingSpeed;
-        }
-    }*/
 }
