@@ -5,6 +5,8 @@ public class Animations : MonoBehaviour
     [SerializeField] private Animator animator;
 
 
+
+
     public void AnimationsUpdate(Vector2 input)
     {
         animator.SetFloat("Horizontal", input.x, 0.1f, Time.deltaTime);
@@ -28,6 +30,8 @@ public class Animations : MonoBehaviour
 
     public void UpdateAim(bool isAiming)
     {
-        animator.SetBool("IsAiming", isAiming);
+        animator.SetBool("IsAiming", isAiming);  
     }
+
+  
 }
