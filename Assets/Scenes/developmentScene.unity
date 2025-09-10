@@ -605,7 +605,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   walkingSpeed: 2
-  runningSpeed: 4
+  runningSpeed: 5
   aimingSpeed: 1
   jumpHeight: 1
   gravity: -9.81

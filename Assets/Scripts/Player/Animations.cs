@@ -25,4 +25,9 @@ public class Animations : MonoBehaviour
     {
         animator.speed = speedRatio;
     }
+
+    public void UpdateAim(bool isAiming)
+    {
+        animator.SetBool("IsAiming", isAiming);
+    }
 }
