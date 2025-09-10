@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 right;
 
     private CharacterController characterController;
+    private Animations animations;
    // private PlayerControls inputActions;
 
     private MouseLook mouseLook;
@@ -33,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
         //inputActions = new PlayerControls();
         characterController = GetComponentInParent<CharacterController>();
         mouseLook = GetComponent<MouseLook>();
+        animations = GetComponent<Animations>();
     }
 
     private void Start()
@@ -44,10 +46,40 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        //this 2 methods are combined into better CalculateMovementSpeed() method
        // PlayerRunning();
         //IfPlayerAimingSpeedChange();
         CalculateMovementSpeed();
         PlayerMove();
+        UpdateAnimations();
+
+    }
+
+    private void UpdateAnimations()
+    {
+        Vector2 animInput = new(Mathf.Round(moveInput.x), Mathf.Round(moveInput.y));
+
+        animations.AnimationsUpdate(animInput);
+        animations.UpdateRunning(IsRunning);
+
+        if (mouseLook.IsAiming)
+        {
+            animations.SetSpeed(0.5f);
+        }     
+        else
+        {
+            animations.SetSpeed(1f);
+        }
+
+        if (!characterController.isGrounded)
+        {
+            animations.UpdateJump(true);
+        }
+        else
+        {
+            animations.UpdateJump(false);
+        }
+
     }
 
     public void MovePlayerInput(InputAction.CallbackContext context)
@@ -98,6 +130,14 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    public void PlayerJumpInput(InputAction.CallbackContext context)
+    {
+        if (context.performed && characterController.isGrounded)
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -1f * gravity);
+        }
+    }
+
     /*
     private void PlayerRunning()
     {
@@ -113,13 +153,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }*/
 
-    public void PlayerJumpInput(InputAction.CallbackContext context)
-    {
-        if (context.performed && characterController.isGrounded)
-        {
-            velocity.y = Mathf.Sqrt(jumpHeight * -1f * gravity);
-        }
-    }
+
     /*
     private void IfPlayerAimingSpeedChange()
     {
@@ -133,10 +167,4 @@ public class PlayerMovement : MonoBehaviour
             currentMovementSpeed = walkingSpeed;
         }
     }*/
-
-
-
-
-
-
 }
