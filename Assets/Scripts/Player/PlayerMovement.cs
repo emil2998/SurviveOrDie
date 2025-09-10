@@ -65,12 +65,12 @@ public class PlayerMovement : MonoBehaviour
         if (mouseLook.IsAiming)
         {
             //ova brzina ce se morat drugacije jer kad aimas i pucas ne smije se usporiti ovo, samo donji dio tijela
-            animations.SetSpeed(0.5f);
+           // animations.SetSpeed(0.5f);
             animations.UpdateAim(true);
         }     
         else
         {
-            animations.SetSpeed(1f);
+          //  animations.SetSpeed(1f);
             animations.UpdateAim(false);
         }
 
