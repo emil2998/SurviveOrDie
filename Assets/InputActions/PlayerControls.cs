@@ -138,9 +138,45 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Shoot"",
+                    ""name"": ""Fire"",
                     ""type"": ""Button"",
                     ""id"": ""34a36e44-ce1b-486b-a451-15ad41969123"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeFiremodeToSingleFire"",
+                    ""type"": ""Button"",
+                    ""id"": ""0b16fb54-825b-41b5-ab0c-2390085412f8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeFiremodeToBurstFire"",
+                    ""type"": ""Button"",
+                    ""id"": ""5c9aa4ed-e2f8-4e0e-b8b3-472367857b59"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeFiremodeToRapidFire"",
+                    ""type"": ""Button"",
+                    ""id"": ""b13f0b50-6d47-4dba-88c1-a45d99ea0626"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ReloadWeapon"",
+                    ""type"": ""Button"",
+                    ""id"": ""94ee5668-3b05-4590-9e44-18429c42f53a"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -243,7 +279,51 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Shoot"",
+                    ""action"": ""Fire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cf926b53-ebd9-4267-bee5-546255126a6a"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeFiremodeToSingleFire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""79435e92-2f0a-4ccd-803e-9c07174ace8f"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeFiremodeToBurstFire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""bebe4a23-94e2-4b19-9db7-2fc5db98b454"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeFiremodeToRapidFire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""04677840-add1-4c06-90a5-fdbe27a611b8"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ReloadWeapon"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -270,7 +350,11 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Gameplay_Jump = m_Gameplay.FindAction("Jump", throwIfNotFound: true);
         m_Gameplay_Look = m_Gameplay.FindAction("Look", throwIfNotFound: true);
         m_Gameplay_Aim = m_Gameplay.FindAction("Aim", throwIfNotFound: true);
-        m_Gameplay_Shoot = m_Gameplay.FindAction("Shoot", throwIfNotFound: true);
+        m_Gameplay_Fire = m_Gameplay.FindAction("Fire", throwIfNotFound: true);
+        m_Gameplay_ChangeFiremodeToSingleFire = m_Gameplay.FindAction("ChangeFiremodeToSingleFire", throwIfNotFound: true);
+        m_Gameplay_ChangeFiremodeToBurstFire = m_Gameplay.FindAction("ChangeFiremodeToBurstFire", throwIfNotFound: true);
+        m_Gameplay_ChangeFiremodeToRapidFire = m_Gameplay.FindAction("ChangeFiremodeToRapidFire", throwIfNotFound: true);
+        m_Gameplay_ReloadWeapon = m_Gameplay.FindAction("ReloadWeapon", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -356,7 +440,11 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Jump;
     private readonly InputAction m_Gameplay_Look;
     private readonly InputAction m_Gameplay_Aim;
-    private readonly InputAction m_Gameplay_Shoot;
+    private readonly InputAction m_Gameplay_Fire;
+    private readonly InputAction m_Gameplay_ChangeFiremodeToSingleFire;
+    private readonly InputAction m_Gameplay_ChangeFiremodeToBurstFire;
+    private readonly InputAction m_Gameplay_ChangeFiremodeToRapidFire;
+    private readonly InputAction m_Gameplay_ReloadWeapon;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -389,9 +477,25 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Aim => m_Wrapper.m_Gameplay_Aim;
         /// <summary>
-        /// Provides access to the underlying input action "Gameplay/Shoot".
+        /// Provides access to the underlying input action "Gameplay/Fire".
         /// </summary>
-        public InputAction @Shoot => m_Wrapper.m_Gameplay_Shoot;
+        public InputAction @Fire => m_Wrapper.m_Gameplay_Fire;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/ChangeFiremodeToSingleFire".
+        /// </summary>
+        public InputAction @ChangeFiremodeToSingleFire => m_Wrapper.m_Gameplay_ChangeFiremodeToSingleFire;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/ChangeFiremodeToBurstFire".
+        /// </summary>
+        public InputAction @ChangeFiremodeToBurstFire => m_Wrapper.m_Gameplay_ChangeFiremodeToBurstFire;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/ChangeFiremodeToRapidFire".
+        /// </summary>
+        public InputAction @ChangeFiremodeToRapidFire => m_Wrapper.m_Gameplay_ChangeFiremodeToRapidFire;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/ReloadWeapon".
+        /// </summary>
+        public InputAction @ReloadWeapon => m_Wrapper.m_Gameplay_ReloadWeapon;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -433,9 +537,21 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Aim.started += instance.OnAim;
             @Aim.performed += instance.OnAim;
             @Aim.canceled += instance.OnAim;
-            @Shoot.started += instance.OnShoot;
-            @Shoot.performed += instance.OnShoot;
-            @Shoot.canceled += instance.OnShoot;
+            @Fire.started += instance.OnFire;
+            @Fire.performed += instance.OnFire;
+            @Fire.canceled += instance.OnFire;
+            @ChangeFiremodeToSingleFire.started += instance.OnChangeFiremodeToSingleFire;
+            @ChangeFiremodeToSingleFire.performed += instance.OnChangeFiremodeToSingleFire;
+            @ChangeFiremodeToSingleFire.canceled += instance.OnChangeFiremodeToSingleFire;
+            @ChangeFiremodeToBurstFire.started += instance.OnChangeFiremodeToBurstFire;
+            @ChangeFiremodeToBurstFire.performed += instance.OnChangeFiremodeToBurstFire;
+            @ChangeFiremodeToBurstFire.canceled += instance.OnChangeFiremodeToBurstFire;
+            @ChangeFiremodeToRapidFire.started += instance.OnChangeFiremodeToRapidFire;
+            @ChangeFiremodeToRapidFire.performed += instance.OnChangeFiremodeToRapidFire;
+            @ChangeFiremodeToRapidFire.canceled += instance.OnChangeFiremodeToRapidFire;
+            @ReloadWeapon.started += instance.OnReloadWeapon;
+            @ReloadWeapon.performed += instance.OnReloadWeapon;
+            @ReloadWeapon.canceled += instance.OnReloadWeapon;
         }
 
         /// <summary>
@@ -462,9 +578,21 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Aim.started -= instance.OnAim;
             @Aim.performed -= instance.OnAim;
             @Aim.canceled -= instance.OnAim;
-            @Shoot.started -= instance.OnShoot;
-            @Shoot.performed -= instance.OnShoot;
-            @Shoot.canceled -= instance.OnShoot;
+            @Fire.started -= instance.OnFire;
+            @Fire.performed -= instance.OnFire;
+            @Fire.canceled -= instance.OnFire;
+            @ChangeFiremodeToSingleFire.started -= instance.OnChangeFiremodeToSingleFire;
+            @ChangeFiremodeToSingleFire.performed -= instance.OnChangeFiremodeToSingleFire;
+            @ChangeFiremodeToSingleFire.canceled -= instance.OnChangeFiremodeToSingleFire;
+            @ChangeFiremodeToBurstFire.started -= instance.OnChangeFiremodeToBurstFire;
+            @ChangeFiremodeToBurstFire.performed -= instance.OnChangeFiremodeToBurstFire;
+            @ChangeFiremodeToBurstFire.canceled -= instance.OnChangeFiremodeToBurstFire;
+            @ChangeFiremodeToRapidFire.started -= instance.OnChangeFiremodeToRapidFire;
+            @ChangeFiremodeToRapidFire.performed -= instance.OnChangeFiremodeToRapidFire;
+            @ChangeFiremodeToRapidFire.canceled -= instance.OnChangeFiremodeToRapidFire;
+            @ReloadWeapon.started -= instance.OnReloadWeapon;
+            @ReloadWeapon.performed -= instance.OnReloadWeapon;
+            @ReloadWeapon.canceled -= instance.OnReloadWeapon;
         }
 
         /// <summary>
@@ -541,11 +669,39 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAim(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Shoot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Fire" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnShoot(InputAction.CallbackContext context);
+        void OnFire(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeFiremodeToSingleFire" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeFiremodeToSingleFire(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeFiremodeToBurstFire" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeFiremodeToBurstFire(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeFiremodeToRapidFire" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeFiremodeToRapidFire(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ReloadWeapon" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnReloadWeapon(InputAction.CallbackContext context);
     }
 }

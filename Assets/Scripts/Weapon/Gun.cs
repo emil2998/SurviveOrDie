@@ -20,7 +20,7 @@ public class Gun : MonoBehaviour
     [SerializeField] private int burstCount = 3;
 
     [SerializeField] private Transform muzzle;
-    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private Transform ejection;
 
     [SerializeField] private int maxAmmo = 90;
     [SerializeField] private int maxMagazine = 30;
@@ -75,6 +75,7 @@ public class Gun : MonoBehaviour
     {
         if (context.started && canFire && !isReloading)
         {
+            Debug.Log(context.started);
             isShooting = true;
         }
         else if (context.canceled)
@@ -132,6 +133,8 @@ public class Gun : MonoBehaviour
         {
             currentMagazine--;
             ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, muzzle.rotation);
+            ObjectPoolController.Instance.GetBulletCaseFromPool(ejection.position, ejection.rotation);
+           
         }
         else if (!isReloading)
         {

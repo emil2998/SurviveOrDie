@@ -6,18 +6,21 @@ public class ObjectPoolController : MonoBehaviour
     public static ObjectPoolController Instance;
 
     public Transform playerTarget;
-
+    
     [SerializeField] private GameObject enemyPrefab;
-    [SerializeField] private Transform spawnPoint;
     [SerializeField] private Transform enemyParent;
     [SerializeField] private int enemyPoolSize = 10;
     List<GameObject> enemyPooledObjects = new();
-
+   
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform bulletParent;
-    [SerializeField] private int bulletPoolSize = 10;
+    [SerializeField] private int bulletPoolSize = 100;
     List<GameObject> bulletPooledObjects = new();
    
+    [SerializeField] private int bulletCasePoolSize = 100;
+    [SerializeField] private GameObject bulletCase;
+    [SerializeField] private Transform bulletCaseParent;
+    List<GameObject> bulletCasePooledObjects = new();
     private void Awake()
     {
         if (Instance == null)
@@ -29,13 +32,14 @@ public class ObjectPoolController : MonoBehaviour
     {
         InitializeEnemyPool();
         InitializeBulletPool();
+        InitializeBulletCasePool();
     }
-
+    
     private void InitializeEnemyPool()
     {
         for (int i = 0; i < enemyPoolSize; i++)
         {
-            GameObject obj = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+            GameObject obj = Instantiate(enemyPrefab, enemyParent.position, enemyParent.rotation);
             obj.transform.SetParent(enemyParent);          
             obj.SetActive(false);
             enemyPooledObjects.Add(obj);
@@ -62,7 +66,7 @@ public class ObjectPoolController : MonoBehaviour
     {
         for (int i = 0; i < bulletPoolSize; i++)
         {
-            GameObject obj = Instantiate(bulletPrefab, spawnPoint.position, spawnPoint.rotation);  
+            GameObject obj = Instantiate(bulletPrefab, bulletParent.position, bulletParent.rotation);  
             obj.transform.SetParent(bulletParent);
             obj.SetActive(false);
             bulletPooledObjects.Add(obj);
@@ -86,5 +90,34 @@ public class ObjectPoolController : MonoBehaviour
         obj.SetActive(false);
         bulletPooledObjects.Add(obj);
        
-    }    
+    }
+
+    private void InitializeBulletCasePool()
+    {
+        for (int i = 0; i < bulletCasePoolSize; i++)
+        {
+            GameObject obj = Instantiate(bulletCase, bulletCaseParent.position, bulletCaseParent.rotation);
+            obj.transform.SetParent(bulletCaseParent);
+            obj.SetActive(false);
+            bulletCasePooledObjects.Add(obj);
+        }
+    }
+
+    public GameObject GetBulletCaseFromPool(Vector3 position, Quaternion rotation)
+    {
+        if (bulletCasePooledObjects.Count == 0) return null;
+        GameObject obj = bulletCasePooledObjects[0];
+        obj.transform.position = position;
+        obj.transform.rotation = rotation;
+        bulletCasePooledObjects[0].SetActive(true);
+        bulletCasePooledObjects.RemoveAt(0);
+        return obj;
+    }
+
+    public void ReturnBulletCaseToPool(GameObject obj)
+    {
+        obj.SetActive(false);
+        bulletCasePooledObjects.Add(obj);
+
+    }
 }
