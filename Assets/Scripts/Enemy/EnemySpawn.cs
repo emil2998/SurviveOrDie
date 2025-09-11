@@ -4,18 +4,17 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private Transform playerTarget;
-    [SerializeField] private EnemyMovement enemyPrefab;
     [SerializeField] private Transform[] spawnPoint;
     [SerializeField] private float spawnInterval = 10f;
     private float spawnTimer;
     private int waveCount=0;
     private int enemyCount=0;
-    [SerializeField] private TMP_Text waveText;
+   // [SerializeField] private TMP_Text waveText;
 
     private void Start()
     {
         spawnTimer = spawnInterval;
-        waveText.text = "Wave: " + waveCount.ToString();
+       // waveText.text = "Wave: " + waveCount.ToString();
     }
     private void Update()
     {
@@ -32,16 +31,15 @@ public class EnemySpawner : MonoBehaviour
                 
                 foreach (Transform spawn in spawnPoint)
                 {
-                    //EnemyMovement enemyMovement = Instantiate(enemyPrefab, spawn.position, spawn.rotation);
                     GameObject enemyObject = ObjectPoolController.Instance.GetEnemyFromPool(spawn.position, spawn.rotation);
-                    EnemyMovement enemyMovement = enemyObject.GetComponent<EnemyMovement>();
+                    EnemyMovement enemyMovement = enemyObject.GetComponentInChildren<EnemyMovement>();
                     enemyMovement.playerTarget = playerTarget;
-                    Enemy enemy = enemyMovement.gameObject.GetComponent<Enemy>();
+                    Enemy enemy = enemyMovement.gameObject.GetComponentInChildren<Enemy>();
                     enemy.spawnerTarget = this;
                     enemyCount++;
                 }
                 waveCount++;
-                waveText.text = "Wave: " + waveCount.ToString();
+               // waveText.text = "Wave: " + waveCount.ToString();
                 
             }
             spawnTimer = spawnInterval;

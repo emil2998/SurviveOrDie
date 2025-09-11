@@ -73,9 +73,11 @@ public class MouseLook : MonoBehaviour
         }
         else if (context.canceled)
         {
+            
             IsAiming=false;
             targetDistance = normalDistance;
         }
+
     }
     private void PlayerAiming()
     {

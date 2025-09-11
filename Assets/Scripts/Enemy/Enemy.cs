@@ -6,9 +6,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float maxHealth = 100;
     private float currentHealth;
     [SerializeField] private Image healthImage;
+    [SerializeField] private GameObject enemyRoot;
     
    
-    public EnemySpawner spawnerTarget;
+    [HideInInspector] public EnemySpawner spawnerTarget;
     private void Start()
     {
         currentHealth = maxHealth;
@@ -28,7 +29,7 @@ public class Enemy : MonoBehaviour
         if (currentHealth <= 0)
         {
             spawnerTarget.EnemyKilled();
-            ObjectPoolController.Instance.ReturnEnemyToPool(gameObject);
+            ObjectPoolController.Instance.ReturnEnemyToPool(enemyRoot);
         }
         UpdateHealthUI();
     }

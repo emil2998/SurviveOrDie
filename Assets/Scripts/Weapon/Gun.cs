@@ -31,6 +31,10 @@ public class Gun : MonoBehaviour
     private bool canFire;
     private bool isShooting;
 
+    [SerializeField] Animations animations;
+
+    [SerializeField] private MouseLook mouseLook;
+
     private void Start()
     {
         currentMagazine = maxMagazine;
@@ -73,9 +77,8 @@ public class Gun : MonoBehaviour
 
     public void FireFromWeapon(InputAction.CallbackContext context)
     {
-        if (context.started && canFire && !isReloading)
+        if (context.started)
         {
-            Debug.Log(context.started);
             isShooting = true;
         }
         else if (context.canceled)
@@ -86,10 +89,11 @@ public class Gun : MonoBehaviour
 
     private void Update()
     {
-        if (isShooting)
+        if (isShooting && canFire && !isReloading && mouseLook.IsAiming)
         {
             Fire();
         }
+   
     }
 
     private void Fire()
@@ -132,9 +136,32 @@ public class Gun : MonoBehaviour
         if (currentMagazine > 0)
         {
             currentMagazine--;
-            ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, muzzle.rotation);
+        
+            Camera cam = Camera.main;
+            Vector3 rayOrigin = cam.transform.position;
+            Vector3 rayDirection = cam.transform.forward;
+
+            Vector3 targetPoint;
+
+            if (Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, 100f))
+            {
+                targetPoint = hit.point;
+            }
+            else
+            {
+                targetPoint = rayOrigin + rayDirection * 100f;
+            }
+
+            // Step 2: Calculate direction from muzzle to target point
+            Vector3 direction = (targetPoint - muzzle.position).normalized;
+            Quaternion bulletRotation = Quaternion.LookRotation(direction);
+
+            // Step 3: Spawn bullet with adjusted direction
+            ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, bulletRotation);
+
+            // Step 4: Eject bullet case as usual
             ObjectPoolController.Instance.GetBulletCaseFromPool(ejection.position, ejection.rotation);
-           
+
         }
         else if (!isReloading)
         {
@@ -150,8 +177,10 @@ public class Gun : MonoBehaviour
     IEnumerator CoolDown(float cooldown)
     {
         canFire = false;
+        animations.UpdateShooting(true);
         yield return new WaitForSeconds(cooldown);
         canFire = true;
+        animations.UpdateShooting(false);
     }
     private IEnumerator Reload()
     {
@@ -177,12 +206,14 @@ public class Gun : MonoBehaviour
     IEnumerator BurstFire()
     {
         canFire = false;
+        animations.UpdateShooting(true);
         for (int i = 0; i < burstCount; i++)
         {
             CreateBullet();
             yield return new WaitForSeconds(burstFireCooldown);
         }
         yield return new WaitForSeconds(burstDelay);
+        animations.UpdateShooting(false);
         canFire = true;
     }
 }
