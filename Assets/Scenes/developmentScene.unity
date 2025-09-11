@@ -1970,7 +1970,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &832134882
 MonoBehaviour:
@@ -2919,7 +2919,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 10}
+  m_SizeDelta: {x: 5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1433266055
 MonoBehaviour:
@@ -3546,7 +3546,7 @@ MonoBehaviour:
   ejection: {fileID: 1986805299}
   maxAmmo: 90
   maxMagazine: 30
-  currentMagazine: 0
+  currentMagazine: 30
   reloadCooldown: 3
   animations: {fileID: 2110487478}
   mouseLook: {fileID: 2110487470}
@@ -3687,6 +3687,7 @@ MonoBehaviour:
   aimTiltAngle: 15
   tiltSpeed: 5
   mouseLook: {fileID: 2110487470}
+  gun: {fileID: 1954422860}
 --- !u!114 &2110487476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3741,6 +3742,7 @@ MonoBehaviour:
   leftHandIKTarget: {fileID: 107994976}
   rig_hand: {fileID: 762726871}
   rigWeight: 1
+  gun: {fileID: 1954422860}
 --- !u!1 &8391335897248670
 GameObject:
   m_ObjectHideFlags: 0
@@ -5787,6 +5789,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5608575644346485065, guid: d0b03d7952b54f6448fea6a1098207f6, type: 3}
+      propertyPath: gun
+      value: 
+      objectReference: {fileID: 1954422860}
     - target: {fileID: 6228439575845073678, guid: d0b03d7952b54f6448fea6a1098207f6, type: 3}
       propertyPath: animator
       value: 

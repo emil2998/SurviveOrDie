@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private float speedChangeRate = 5f;
 
+    [SerializeField] private Gun gun;
 
     private float currentMovementSpeed;
     private bool wantsToRun;
@@ -46,7 +47,6 @@ public class PlayerMovement : MonoBehaviour
         CalculateMovementSpeed();
         PlayerMove();
         UpdateAnimations();
-
     }
 
     private void UpdateAnimations()
@@ -55,14 +55,18 @@ public class PlayerMovement : MonoBehaviour
 
         animations.AnimationsUpdate(animInput);
         animations.UpdateRunning(IsRunning);
+        animations.SetRunMultiplier(currentMovementSpeed/runningSpeed);
 
         if (mouseLook.IsAiming)
         {
             animations.UpdateAim(true);
-        }     
+            //slow animation speed of moving legs
+            animations.SetSpeedMultiplier(0.5f);
+        }
         else
         {
             animations.UpdateAim(false);
+            animations.SetSpeedMultiplier(1f);
         }
 
         if (!characterController.isGrounded)
@@ -73,12 +77,12 @@ public class PlayerMovement : MonoBehaviour
         {
             animations.UpdateJump(false);
         }
-      // animations.UpdateAim(true);
+        // animations.UpdateAim(true);
 
     }
 
     public void MovePlayerInput(InputAction.CallbackContext context)
-    {      
+    {
         moveInput = context.ReadValue<Vector2>();
     }
     private void PlayerMove()
@@ -109,20 +113,31 @@ public class PlayerMovement : MonoBehaviour
 
     private void CalculateMovementSpeed()
     {
-        float targetSpeed = walkingSpeed;
-
+        float targetSpeed;
         if (mouseLook.IsAiming)
         {
             targetSpeed = aimingSpeed;
+            IsRunning = false;
         }
-        else if(characterController.isGrounded && wantsToRun && moveInput.y >= 0.7f)
+        else if (characterController.isGrounded && wantsToRun && moveInput.y >= 0.7f && !gun.IsReloading)
         {
             targetSpeed = runningSpeed;
+            IsRunning = true;
         }
-
-        currentMovementSpeed = Mathf.MoveTowards(currentMovementSpeed, targetSpeed, Time.deltaTime * speedChangeRate);
-        IsRunning = targetSpeed == runningSpeed && !mouseLook.IsAiming;
-
+        else
+        {
+            targetSpeed = walkingSpeed;
+            IsRunning = false;
+        }
+        if(targetSpeed == runningSpeed && currentMovementSpeed< runningSpeed)
+        {
+            currentMovementSpeed = Mathf.MoveTowards(currentMovementSpeed, targetSpeed, Time.deltaTime * speedChangeRate);
+        }
+        else
+        {
+            currentMovementSpeed = targetSpeed;
+        }
+         
     }
 
     public void PlayerJumpInput(InputAction.CallbackContext context)

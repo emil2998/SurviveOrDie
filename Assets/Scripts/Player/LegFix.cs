@@ -6,11 +6,12 @@ public class LegFix : MonoBehaviour
     [SerializeField] private float aimTiltAngle = 3f; // Small forward tilt
     [SerializeField] private float tiltSpeed = 5f;
     [SerializeField] private MouseLook mouseLook;
+    [SerializeField] private Gun gun;
     private float targetTilt = 0f;
 
     void Update()
     {
-        if (mouseLook.IsAiming)
+        if (mouseLook.IsAiming || gun.IsReloading)
             targetTilt = aimTiltAngle;
         else
             targetTilt = 0f;

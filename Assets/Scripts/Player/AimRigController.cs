@@ -58,9 +58,10 @@ public class AimRigController : MonoBehaviour
         // Place AimTarget in world space
         aimTarget.position = basePos + forward * aimDistance;
         aimTarget.rotation = Quaternion.LookRotation(forward, Vector3.up);
-      
 
-        float baseTarget = mouseLook.IsAiming ? 1f : 0f;
+
+        float baseTarget = mouseLook.IsAiming ? 1f : 0.5f;
+
 
         // Apply weights per constraint
         for (int i = 0; i < aimConstraints.Length; i++)

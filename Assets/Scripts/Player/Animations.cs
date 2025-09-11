@@ -4,7 +4,6 @@ public class Animations : MonoBehaviour
 {
     [SerializeField] private Animator animatorPlayer;
     [SerializeField] private Animator animatorGun;
-
     public void AnimationsUpdate(Vector2 input)
     {
         animatorPlayer.SetFloat("Horizontal", input.x, 0.1f, Time.deltaTime);
@@ -28,7 +27,25 @@ public class Animations : MonoBehaviour
     public void UpdateShooting(bool isShooting)
     {
          animatorGun.SetBool("IsShooting", isShooting);
-        animatorGun.speed = 1f;
+    }
+
+    public void UpdateReloading(bool isReloading)
+    {
+        animatorPlayer.SetBool("IsReloading", isReloading);
+    }
+
+    public void SetSpeedMultiplier(float speed)
+    {
+        animatorPlayer.SetFloat("SpeedMultiplier", speed);
+    }
+
+    public void SetRunMultiplier(float speed)
+    {
+        animatorPlayer.SetFloat("RunMultiplier", speed);
+    }
+    public void SetReloadMultiplier(float speed)
+    {
+        animatorPlayer.SetFloat("ReloadMultiplier", speed);
     }
 
 

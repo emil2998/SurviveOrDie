@@ -32,6 +32,8 @@ public class Gun : MonoBehaviour
     private bool canFire;
     private bool isShooting;
 
+    public bool IsReloading => isReloading;
+
     [SerializeField] Animations animations;
 
     [SerializeField] private MouseLook mouseLook;
@@ -205,6 +207,10 @@ public class Gun : MonoBehaviour
        
 
         isReloading = true;
+        float reloadMultiplier = 3.3f / reloadCooldown;
+        animations.SetReloadMultiplier(reloadMultiplier);
+        animations.UpdateReloading(true);
+        
         UpdateAmmoUI();
         yield return new WaitForSeconds(reloadCooldown);
 
@@ -224,6 +230,7 @@ public class Gun : MonoBehaviour
         }
         
         isReloading = false;
+        animations.UpdateReloading(false);
         UpdateAmmoUI();
     }
     IEnumerator BurstFire()

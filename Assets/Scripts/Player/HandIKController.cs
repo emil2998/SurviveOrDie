@@ -14,6 +14,7 @@ public class HandIKController : MonoBehaviour
     [Range(0f, 1f)]
     public float rigWeight = 1f;
 
+    [SerializeField] private Gun gun;
     void LateUpdate()
     {
         // Update left-hand IK target to match weapon grip
@@ -25,8 +26,14 @@ public class HandIKController : MonoBehaviour
         // Optionally update rig weight (can be dynamic if aiming)
         if (rig_hand != null)
         {
-
-            rig_hand.weight = rigWeight;
+            if (gun.IsReloading)
+            {
+                rig_hand.weight = 0;
+            }
+            else
+            {
+                rig_hand.weight = rigWeight;
+            }               
         }
     }
 }
