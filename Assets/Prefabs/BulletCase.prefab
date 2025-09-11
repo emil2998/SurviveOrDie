@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletCase
   rigidbodyCase: {fileID: 984970464383806579}
   bulletCaseRoot: {fileID: 4613251267992167511}
-  maxLifetime: 5
+  maxLifetime: 1
 --- !u!1 &4613251267992167511
 GameObject:
   m_ObjectHideFlags: 0

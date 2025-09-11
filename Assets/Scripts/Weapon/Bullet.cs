@@ -9,11 +9,6 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float bulletDamage = 25f;
     [SerializeField] private float maxLifetime = 5f;
     private float lifetimeTimer=0;
-    private void Start()
-    {
-        rigidbodyBullet.linearVelocity = bulletRoot.forward * speed;
-        lifetimeTimer = 0;
-    }
 
     private void OnEnable()
     {
@@ -55,7 +50,7 @@ public class Bullet : MonoBehaviour
         }
         else
         {
-            Debug.Log("pogodio i nestao");
+            //Debug.Log("pogodio i nestao");
             ReturnBulletToPool();
         }
 

@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -35,14 +36,27 @@ public class Gun : MonoBehaviour
 
     [SerializeField] private MouseLook mouseLook;
 
+    [SerializeField] private TMP_Text ammoText;
+
+     [SerializeField] private ReloadCircle circle;
+
     private void Start()
     {
         currentMagazine = maxMagazine;
         isReloading = false;
         canFire = true;
         isShooting = false;
+        UpdateAmmoUI();
     }
-
+    private void UpdateAmmoUI()
+    {
+        ammoText.text = currentMagazine.ToString() + "/" + maxAmmo.ToString();
+        if (isReloading)
+        {
+            circle.StartReload(reloadCooldown);
+        }
+        
+    }
     public void ChangeFireModeToSingleFire(InputAction.CallbackContext context)
     {
         if (context.performed && !isShooting)
@@ -69,7 +83,7 @@ public class Gun : MonoBehaviour
 
     public void ReloadWeapon(InputAction.CallbackContext context)
     {
-        if (context.started && !isReloading)
+        if (context.started && !isReloading && currentMagazine!=maxMagazine && maxAmmo>0)
         {
             StartCoroutine(Reload());
         }
@@ -92,6 +106,11 @@ public class Gun : MonoBehaviour
         if (isShooting && canFire && !isReloading && mouseLook.IsAiming)
         {
             Fire();
+            animations.UpdateShooting(true);
+        }
+        else
+        {
+            animations.UpdateShooting(false);
         }
    
     }
@@ -136,7 +155,7 @@ public class Gun : MonoBehaviour
         if (currentMagazine > 0)
         {
             currentMagazine--;
-        
+            UpdateAmmoUI();
             Camera cam = Camera.main;
             Vector3 rayOrigin = cam.transform.position;
             Vector3 rayDirection = cam.transform.forward;
@@ -163,8 +182,9 @@ public class Gun : MonoBehaviour
             ObjectPoolController.Instance.GetBulletCaseFromPool(ejection.position, ejection.rotation);
 
         }
-        else if (!isReloading)
+        else if (!isReloading && maxAmmo > 0)
         {
+            
             StartCoroutine(Reload());
         }
     }
@@ -177,14 +197,15 @@ public class Gun : MonoBehaviour
     IEnumerator CoolDown(float cooldown)
     {
         canFire = false;
-        animations.UpdateShooting(true);
         yield return new WaitForSeconds(cooldown);
         canFire = true;
-        animations.UpdateShooting(false);
     }
     private IEnumerator Reload()
     {
+       
+
         isReloading = true;
+        UpdateAmmoUI();
         yield return new WaitForSeconds(reloadCooldown);
 
         int ammoNeeded = maxMagazine - currentMagazine;
@@ -201,7 +222,9 @@ public class Gun : MonoBehaviour
                 maxAmmo -= ammoNeeded;
             }
         }
+        
         isReloading = false;
+        UpdateAmmoUI();
     }
     IEnumerator BurstFire()
     {
