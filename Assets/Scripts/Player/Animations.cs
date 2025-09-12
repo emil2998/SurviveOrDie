@@ -21,12 +21,16 @@ public class Animations : MonoBehaviour
     }
     public void UpdateAim(bool isAiming)
     {
-        animatorPlayer.SetBool("IsAiming", isAiming);  
+        animatorPlayer.SetBool("IsAiming", isAiming);
+    }
+    public void ShootOnceGunAnimation()
+    {
+        animatorGun.Play("m1a1_boltOpen", 0, 0f);
     }
 
     public void UpdateShooting(bool isShooting)
     {
-         animatorGun.SetBool("IsShooting", isShooting);
+        animatorPlayer.SetBool("IsShooting", isShooting);
     }
 
     public void UpdateReloading(bool isReloading)
@@ -46,6 +50,11 @@ public class Animations : MonoBehaviour
     public void SetReloadMultiplier(float speed)
     {
         animatorPlayer.SetFloat("ReloadMultiplier", speed);
+    }
+
+    public void SetShootMultiplier(float speed)
+    {
+        animatorPlayer.SetFloat("ShootMultiplier", speed);
     }
 
 

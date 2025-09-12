@@ -1,3 +1,4 @@
+using System.Net;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -42,17 +43,23 @@ public class Bullet : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-       
-        if (other.TryGetComponent(out Enemy enemy))
+        if(other.gameObject.tag == "Enemy")
         {
-            enemy.Damage(bulletDamage);
+            //do nothing if its capsule from enemy
+        }
+        else if(other.gameObject.tag == "EnemyHitbox")
+        {
+            Enemy enemy = other.GetComponentInParent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.Damage(bulletDamage);
+            }
             ReturnBulletToPool();
         }
         else
         {
-            //Debug.Log("pogodio i nestao");
             ReturnBulletToPool();
         }
-
+        
     } 
 }

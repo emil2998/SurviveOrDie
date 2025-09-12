@@ -1,7 +1,9 @@
 using System.Collections;
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public enum FireMode
 {
@@ -40,8 +42,14 @@ public class Gun : MonoBehaviour
 
     [SerializeField] private TMP_Text ammoText;
 
-     [SerializeField] private ReloadCircle circle;
+    [SerializeField] private ReloadCircle circle;
 
+    [SerializeField] private GameObject decalPrefab; // prefab must contain a SpriteRenderer (no collider)
+    [SerializeField] private float decalOffset = 0.01f; // small offset to avoid z-fighting
+    [SerializeField] private float decalLifetime = 15f; // destroy after this (or use pooling)
+
+    [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private GameObject[] enemyImpactPrefabs;
     private void Start()
     {
         currentMagazine = maxMagazine;
@@ -50,6 +58,36 @@ public class Gun : MonoBehaviour
         isShooting = false;
         UpdateAmmoUI();
     }
+
+    private void PlayMuzzleFlash()
+    {
+        if (muzzleFlash != null)
+        {
+            muzzleFlash.Play();
+        }
+
+    }
+
+    private void SpawnEnemyImpact(RaycastHit hit, int prefabIndex)
+    {
+        Vector3 spawnPos = hit.point + hit.normal * 0.01f;
+        Quaternion spawnRot = Quaternion.LookRotation(hit.normal);
+        GameObject effect = Instantiate(enemyImpactPrefabs[prefabIndex], spawnPos, spawnRot);
+        Destroy(effect, 5f);
+    }
+
+
+    private void SpawnDecal(RaycastHit hit)
+    {
+        if (decalPrefab == null) return;
+        Vector3 spawnPos = hit.point + hit.normal * decalOffset;
+        Quaternion spawnRot = Quaternion.LookRotation(hit.normal);
+        spawnRot *= Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+        GameObject d = Instantiate(decalPrefab, spawnPos, spawnRot);
+        if (hit.collider != null) d.transform.SetParent(hit.collider.transform, true);
+        Destroy(d, decalLifetime);
+    }
+
     private void UpdateAmmoUI()
     {
         ammoText.text = currentMagazine.ToString() + "/" + maxAmmo.ToString();
@@ -57,7 +95,7 @@ public class Gun : MonoBehaviour
         {
             circle.StartReload(reloadCooldown);
         }
-        
+
     }
     public void ChangeFireModeToSingleFire(InputAction.CallbackContext context)
     {
@@ -85,7 +123,7 @@ public class Gun : MonoBehaviour
 
     public void ReloadWeapon(InputAction.CallbackContext context)
     {
-        if (context.started && !isReloading && currentMagazine!=maxMagazine && maxAmmo>0)
+        if (context.started && !isReloading && currentMagazine != maxMagazine && maxAmmo > 0)
         {
             StartCoroutine(Reload());
         }
@@ -96,10 +134,12 @@ public class Gun : MonoBehaviour
         if (context.started)
         {
             isShooting = true;
+
         }
         else if (context.canceled)
         {
             isShooting = false;
+
         }
     }
 
@@ -107,28 +147,30 @@ public class Gun : MonoBehaviour
     {
         if (isShooting && canFire && !isReloading && mouseLook.IsAiming)
         {
+            
             Fire();
-            animations.UpdateShooting(true);
         }
-        else
-        {
-            animations.UpdateShooting(false);
-        }
-   
     }
 
     private void Fire()
     {
+
         switch (fireMode)
         {
             case FireMode.SingleFire:
                 HandleSingleFire();
+                animations.SetShootMultiplier(1.2f / singleFireCooldown);
+
                 break;
             case FireMode.RapidFire:
                 HandleRapidFire();
+                animations.SetShootMultiplier(1.2f / rapidFireCooldown);
+
                 break;
             case FireMode.BurstFire:
                 HandleBurstFire();
+                animations.SetShootMultiplier(1.2f / burstFireCooldown);
+
                 break;
             default:
                 Debug.LogError("Invalid firemode");
@@ -156,6 +198,10 @@ public class Gun : MonoBehaviour
     {
         if (currentMagazine > 0)
         {
+
+            animations.UpdateShooting(true);
+            animations.ShootOnceGunAnimation();
+            PlayMuzzleFlash();
             currentMagazine--;
             UpdateAmmoUI();
             Camera cam = Camera.main;
@@ -167,27 +213,52 @@ public class Gun : MonoBehaviour
             if (Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, 100f))
             {
                 targetPoint = hit.point;
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Hitboxes"))
+                {
+                    SpawnEnemyImpact(hit, 0);
+                }
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Metal"))
+                {
+                    SpawnEnemyImpact(hit, 1);
+                    SpawnDecal(hit);
+                }
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Wood"))
+                {
+                    SpawnEnemyImpact(hit, 2);
+                    SpawnDecal(hit);
+                }
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Stone"))
+                {
+                    SpawnEnemyImpact(hit, 3);
+                    SpawnDecal(hit);
+                }
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Level"))
+                {
+                    SpawnEnemyImpact(hit, 4);
+                    SpawnDecal(hit);
+                }
+
+
             }
             else
             {
                 targetPoint = rayOrigin + rayDirection * 100f;
             }
 
-            // Step 2: Calculate direction from muzzle to target point
             Vector3 direction = (targetPoint - muzzle.position).normalized;
             Quaternion bulletRotation = Quaternion.LookRotation(direction);
 
-            // Step 3: Spawn bullet with adjusted direction
             ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, bulletRotation);
-
-            // Step 4: Eject bullet case as usual
             ObjectPoolController.Instance.GetBulletCaseFromPool(ejection.position, ejection.rotation);
-
         }
         else if (!isReloading && maxAmmo > 0)
         {
-            
+
             StartCoroutine(Reload());
+        }
+        else if (currentMagazine < 0)
+        {
+            animations.UpdateShooting(false);
         }
     }
 
@@ -200,17 +271,16 @@ public class Gun : MonoBehaviour
     {
         canFire = false;
         yield return new WaitForSeconds(cooldown);
+        animations.UpdateShooting(false);
         canFire = true;
     }
     private IEnumerator Reload()
     {
-       
-
         isReloading = true;
         float reloadMultiplier = 3.3f / reloadCooldown;
         animations.SetReloadMultiplier(reloadMultiplier);
         animations.UpdateReloading(true);
-        
+
         UpdateAmmoUI();
         yield return new WaitForSeconds(reloadCooldown);
 
@@ -228,7 +298,7 @@ public class Gun : MonoBehaviour
                 maxAmmo -= ammoNeeded;
             }
         }
-        
+
         isReloading = false;
         animations.UpdateReloading(false);
         UpdateAmmoUI();
@@ -236,14 +306,15 @@ public class Gun : MonoBehaviour
     IEnumerator BurstFire()
     {
         canFire = false;
-        animations.UpdateShooting(true);
+
         for (int i = 0; i < burstCount; i++)
         {
             CreateBullet();
             yield return new WaitForSeconds(burstFireCooldown);
+            animations.UpdateShooting(false);
         }
         yield return new WaitForSeconds(burstDelay);
-        animations.UpdateShooting(false);
+
         canFire = true;
     }
 }

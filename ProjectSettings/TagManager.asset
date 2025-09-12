@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Enemy
+  - EnemyHitbox
   layers:
   - Default
   - TransparentFX
@@ -11,11 +13,11 @@ TagManager:
   - Level
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Enemy
+  - Hitboxes
+  - Metal
+  - Wood
+  - Stone
   - 
   - 
   - 
