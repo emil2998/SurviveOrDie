@@ -50,6 +50,8 @@ public class Gun : MonoBehaviour
 
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private GameObject[] enemyImpactPrefabs;
+
+    [SerializeField] private ShakeCameraEffect shakeCameraEffect;
     private void Start()
     {
         currentMagazine = maxMagazine;
@@ -202,6 +204,7 @@ public class Gun : MonoBehaviour
             animations.UpdateShooting(true);
             animations.ShootOnceGunAnimation();
             PlayMuzzleFlash();
+            shakeCameraEffect.Shake();
             currentMagazine--;
             UpdateAmmoUI();
             Camera cam = Camera.main;

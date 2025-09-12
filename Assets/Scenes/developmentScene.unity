@@ -2740,6 +2740,7 @@ GameObject:
   - component: {fileID: 1234243476}
   - component: {fileID: 1234243475}
   - component: {fileID: 1234243474}
+  - component: {fileID: 1234243477}
   m_Layer: 0
   m_Name: ThirdPersonCinemachine
   m_TagString: Untagged
@@ -2831,6 +2832,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1234243477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234243472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBasicMultiChannelPerlin
+  NoiseProfile: {fileID: 11400000, guid: 46965f9cbaf525742a6da4c2172a99cd, type: 2}
+  PivotOffset: {x: 0, y: 0, z: 0}
+  AmplitudeGain: 0
+  FrequencyGain: 1
+  m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &1256431924 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4823731332076039543, guid: 337adf30075efc74b951b5b74594b25d, type: 3}
@@ -4239,6 +4257,7 @@ MonoBehaviour:
   - {fileID: 7123853847717197346, guid: e71504109470abb4b8e4059cac9554c9, type: 3}
   - {fileID: 2577508950012488565, guid: a5cb44ebc17386f45b2e679582a29ad5, type: 3}
   - {fileID: 7691321975088285911, guid: 9bfc99028f5ac3647ad4fdd20c509c97, type: 3}
+  shakeCameraEffect: {fileID: 2110487483}
 --- !u!114 &1954422861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4430,6 +4449,21 @@ MonoBehaviour:
   rig_hand: {fileID: 762726871}
   rigWeight: 1
   gun: {fileID: 1954422860}
+--- !u!114 &2110487483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110487467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d1dfbc20a886bd4fb03987e677ec0cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShakeCameraEffect
+  cinemachineCamera: {fileID: 1234243475}
+  shakeAmplitude: 0.1
+  shakeDuration: 0.1
 --- !u!1 &8391335897248670
 GameObject:
   m_ObjectHideFlags: 0
@@ -6553,6 +6587,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6762208889036643960, guid: d0b03d7952b54f6448fea6a1098207f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2110487480}
+    - targetCorrespondingSourceObject: {fileID: 6762208889036643960, guid: d0b03d7952b54f6448fea6a1098207f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2110487483}
   m_SourcePrefab: {fileID: 100100000, guid: d0b03d7952b54f6448fea6a1098207f6, type: 3}
 --- !u!1 &6785829410549457015
 GameObject:
