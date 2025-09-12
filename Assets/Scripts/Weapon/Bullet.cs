@@ -8,7 +8,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] private Rigidbody rigidbodyBullet;
     [SerializeField] private Transform bulletRoot;
     [SerializeField] private float bulletDamage = 25f;
-    [SerializeField] private float maxLifetime = 5f;
+    [SerializeField] private float maxLifetime = 3f;
     private float lifetimeTimer=0;
 
     private void OnEnable()
@@ -29,8 +29,7 @@ public class Bullet : MonoBehaviour
     }
 
     private void Update()
-    {
-        
+    {   
         if (lifetimeTimer < maxLifetime)
         {
             lifetimeTimer += Time.deltaTime;
@@ -43,11 +42,7 @@ public class Bullet : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Enemy")
-        {
-            //do nothing if its capsule from enemy
-        }
-        else if(other.gameObject.tag == "EnemyHitbox")
+        if(other.gameObject.layer == LayerMask.NameToLayer("Hitboxes"))
         {
             Enemy enemy = other.GetComponentInParent<Enemy>();
             if (enemy != null)

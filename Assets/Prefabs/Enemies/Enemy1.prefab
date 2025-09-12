@@ -1371,7 +1371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   playerTarget: {fileID: 0}
-  movementSpeed: 3
+  movementSpeedList: []
   enemyRoot: {fileID: 3114003237654877864}
 --- !u!136 &66262506186795954
 CapsuleCollider:
