@@ -50,6 +50,11 @@ public class MouseLook : MonoBehaviour
 
     public void LookInput(InputAction.CallbackContext context)
     {
+        if(Time.timeScale == 0f)
+        {
+            lookInput = Vector3.zero;
+            return;
+        }
         lookInput = context.ReadValue<Vector2>();
     }
     private void MouseLookUpdate()

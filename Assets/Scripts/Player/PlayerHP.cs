@@ -1,13 +1,22 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHP : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
     private float currentHealth;
 
+    [SerializeField] private Image healthFill;
     private void Start()
     {
         currentHealth = maxHealth;
+        UpdateUI();
+    }
+
+    private void UpdateUI()
+    {
+        healthFill.fillAmount = currentHealth / maxHealth;
     }
 
     public void DealDamage(float damage)
@@ -17,6 +26,7 @@ public class PlayerHP : MonoBehaviour
         {
             currentHealth = 0;
         }
+        UpdateUI();
     }
 
     public void Heal(float healAmount)
@@ -26,5 +36,7 @@ public class PlayerHP : MonoBehaviour
         {
             currentHealth = maxHealth;
         }
+
+        UpdateUI();
     }
 }

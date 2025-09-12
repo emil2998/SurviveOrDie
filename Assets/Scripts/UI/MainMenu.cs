@@ -26,6 +26,7 @@ public class MainMenu : MonoBehaviour
     private void Play()
     {
         SceneManager.LoadScene(1);
+        Time.timeScale = 1.0f;
     }
 
     private void Credits()
