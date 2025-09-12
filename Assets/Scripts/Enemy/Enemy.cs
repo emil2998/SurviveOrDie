@@ -15,11 +15,7 @@ public class Enemy : MonoBehaviour
     {
         enemyAnimations = GetComponent<EnemyAnimations>();
     }
-    private void Start()
-    {
-        currentHealth = maxHealth;
-        UpdateHealthUI();
-    }
+
 
     private void OnEnable()
     {

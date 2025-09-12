@@ -16,7 +16,8 @@ public class EnemyMovement : MonoBehaviour
         enemyAnimations = GetComponent<EnemyAnimations>();
     }
 
-    private void Start()
+
+    private void OnEnable()
     {
         UpdateAnimations();
     }

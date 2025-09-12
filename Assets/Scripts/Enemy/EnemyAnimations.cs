@@ -4,9 +4,10 @@ public class EnemyAnimations : MonoBehaviour
 {
     [SerializeField] private Animator enemyAnimator;
 
-    private void Start()
+ 
+    private void OnEnable()
     {
-        enemyAnimator.speed = 1.0f;
+        enemyAnimator.speed = 1f;
     }
     public void UpdateRunning(bool isRunning)
     {
