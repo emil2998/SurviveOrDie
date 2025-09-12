@@ -69,15 +69,11 @@ public class PlayerMovement : MonoBehaviour
             animations.SetSpeedMultiplier(1f);
         }
 
-        if (!characterController.isGrounded)
-        {
-            animations.UpdateJump(true);
-        }
-        else
+        if(characterController.isGrounded)
         {
             animations.UpdateJump(false);
         }
-        // animations.UpdateAim(true);
+   
 
     }
 
@@ -144,6 +140,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.performed && characterController.isGrounded && !IsRunning)
         {
+            animations.UpdateJump(true);
             velocity.y = Mathf.Sqrt(jumpHeight * -1f * gravity);
         }
     }
