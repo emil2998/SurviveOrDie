@@ -1066,7 +1066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   playerTarget: {fileID: 0}
   movementSpeedList:
-  - 2
+  - 1.5
   - 10
   enemyRoot: {fileID: 7575163700956111926}
   attackDistance: 1

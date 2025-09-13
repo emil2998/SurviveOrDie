@@ -313,6 +313,8 @@ public class Gun : MonoBehaviour
 
     private void HandleHit(RaycastHit hit)
     {
+        Debug.Log($"Hit object: {hit.collider.name}, layer: {hit.collider.gameObject.layer} ({LayerMask.LayerToName(hit.collider.gameObject.layer)})");
+
         // decide effects & damage by layer/hitbox
         if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Hitboxes"))
         {
@@ -334,12 +336,12 @@ public class Gun : MonoBehaviour
             SpawnEnemyImpact(hit, 2);
             SpawnDecal(hit);
         }
-        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Walls"))
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Level") || hit.collider.gameObject.layer == LayerMask.NameToLayer("Rocks"))
         {
             SpawnEnemyImpact(hit, 3);
             SpawnDecal(hit);
         }
-        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Level"))
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Default"))
         {
             SpawnEnemyImpact(hit, 4);
             SpawnDecal(hit);

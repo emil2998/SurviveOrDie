@@ -11773,7 +11773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 344766971394946958, guid: 5d9a150161ce8154cb74a082faf89383, type: 3}
       propertyPath: hitMask.m_Bits
-      value: 1992
+      value: 3017
       objectReference: {fileID: 0}
     - target: {fileID: 346972731648126090, guid: 5d9a150161ce8154cb74a082faf89383, type: 3}
       propertyPath: m_LocalPosition.x

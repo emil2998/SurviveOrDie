@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -248,6 +249,17 @@ public class EnemyMovement : MonoBehaviour
         roamIdleTimer = roamIdleTime;
         agent.isStopped = true;
         enemyAnimations.UpdateWalking(false);
+        // Play one-time scream animation when entering idle
+       
+        StartCoroutine(ScreamingAnimation());
+    }
+
+    private IEnumerator ScreamingAnimation()
+    {
+        yield return new WaitForSeconds(3f);
+        enemyAnimations.UpdateScreaming(true);
+        yield return new WaitForSeconds(2.8f);
+        enemyAnimations.UpdateScreaming(false);
     }
 
     private void PickRoamDestination()
