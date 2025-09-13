@@ -985,6 +985,7 @@ GameObject:
   - component: {fileID: 234965838511550686}
   - component: {fileID: 722356282867503464}
   - component: {fileID: 4779184586879140256}
+  - component: {fileID: 1304262936796052769}
   m_Layer: 6
   m_Name: Enemy2
   m_TagString: Enemy
@@ -1076,6 +1077,7 @@ MonoBehaviour:
   roamInterval: 10
   roamIdleTime: 10
   attackExitBuffer: 0.2
+  enemyDamage: 25
 --- !u!114 &722356282867503464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1111,6 +1113,29 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!136 &1304262936796052769
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2981736013936038588}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.2
+  m_Height: 1.7
+  m_Direction: 1
+  m_Center: {x: 0, y: -0.1, z: 0}
 --- !u!1 &3071699395121897767
 GameObject:
   m_ObjectHideFlags: 0

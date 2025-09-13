@@ -20,6 +20,7 @@ public class EnemyMovement : MonoBehaviour
     // small buffer to avoid flip-flopping around the attack threshold
     [SerializeField] private float attackExitBuffer = 0.2f;
 
+    [SerializeField] private float enemyDamage = 25f;
     private NavMeshAgent agent;
     private EnemyAnimations enemyAnimations;
 
@@ -30,10 +31,19 @@ public class EnemyMovement : MonoBehaviour
     private float roamTimer;
     private float roamIdleTimer;
     private float waitTimer;
-
-    private enum State { Roaming, Chasing, Attacking, Waiting }
+    public bool IsDead {  get;  set; }
+    public enum State { Roaming, Chasing, Attacking, Waiting }
     private State state = State.Roaming;
 
+
+    public float GetDamageAmount()
+    {
+        return enemyDamage;
+    }
+    public State GetCurrentState()
+    {
+        return state;
+    }
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -63,11 +73,17 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnEnable()
     {
+        IsDead = false;
         StartRoam();
+
     }
 
     private void Update()
     {
+        if (IsDead)
+        {
+            return;
+        }
         // If no player target, only roam.
         if (playerTarget == null)
         {

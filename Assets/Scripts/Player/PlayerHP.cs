@@ -8,12 +8,14 @@ public class PlayerHP : MonoBehaviour
     private float currentHealth;
 
     [SerializeField] private Image healthFill;
+
     private void Start()
     {
         currentHealth = maxHealth;
         UpdateUI();
     }
 
+    
     private void UpdateUI()
     {
         healthFill.fillAmount = currentHealth / maxHealth;

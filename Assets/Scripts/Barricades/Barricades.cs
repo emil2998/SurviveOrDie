@@ -18,17 +18,15 @@ public class Barricades : MonoBehaviour
     [SerializeField] private GameObject canvasBarricade;
     [SerializeField] private GameObject navMeshObstacle;
     private bool barricadeActive;
-    private Inventory inventoryCache;
+    [SerializeField] private Inventory inventoryCache;
     private bool isInBarricadeRange;
 
     [SerializeField] private float barricadeActiveTimer = 15f;
-    private void Awake()
-    {
-        inventoryCache = FindAnyObjectByType<Inventory>();
-    }
+  
     private void Start()
     {
         ResetConditions();
+        
     }
 
     private void ResetConditions()
@@ -80,7 +78,8 @@ public class Barricades : MonoBehaviour
     {
         if (context.performed && canBuildBarricade && !barricadeActive)
         {
-           BuildBarricade();
+            Debug.Log(true);
+            BuildBarricade();
         }
 
     }
