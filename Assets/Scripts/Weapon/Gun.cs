@@ -20,6 +20,10 @@ public class Gun : MonoBehaviour
     [SerializeField] private float burstFireCooldown = 0.1f;
     [SerializeField] private float burstDelay = 1f;
     [SerializeField] private int burstCount = 3;
+    [SerializeField] private float range = 100f;
+
+    [SerializeField][Range(0f, 10f)] private float spreadAngle = 1f; // degrees
+    [SerializeField] private float bulletDamage = 25f;
 
     [SerializeField] private Transform muzzle;
     [SerializeField] private Transform ejection;
@@ -29,6 +33,7 @@ public class Gun : MonoBehaviour
     [SerializeField] private int currentMagazine;
     [SerializeField] private float reloadCooldown = 3f;
 
+    [SerializeField] private LayerMask hitMask; // set to Enemy/Level/Metal/Wood/Stone
     private bool isReloading;
     private bool canFire;
     private bool isShooting;
@@ -148,7 +153,7 @@ public class Gun : MonoBehaviour
     {
         if (isShooting && canFire && !isReloading && mouseLook.IsAiming)
         {
-            
+
             Fire();
         }
     }
@@ -181,13 +186,13 @@ public class Gun : MonoBehaviour
 
     private void HandleSingleFire()
     {
-        CreateBullet();
+        DoShoot();
         StartCooldown(singleFireCooldown);
     }
 
     private void HandleRapidFire()
     {
-        CreateBullet();
+        DoShoot();
         StartCooldown(rapidFireCooldown);
     }
     private void HandleBurstFire()
@@ -195,72 +200,150 @@ public class Gun : MonoBehaviour
         StartCoroutine(BurstFire());
     }
 
-    private void CreateBullet()
+    private void DoShoot()
     {
-        if (currentMagazine > 0)
-        {
-
-            animations.UpdateShooting(true);
-            animations.ShootOnceGunAnimation();
-            PlayMuzzleFlash();
-            shakeCameraEffect.Shake();
-            currentMagazine--;
-            UpdateAmmoUI();
-            Camera cam = Camera.main;
-            Vector3 rayOrigin = cam.transform.position;
-            Vector3 rayDirection = cam.transform.forward;
-
-            Vector3 targetPoint;
-
-            if (Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, 100f))
-            {
-                targetPoint = hit.point;
-                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Hitboxes"))
-                {
-                    SpawnEnemyImpact(hit, 0);
-                }
-                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Metal"))
-                {
-                    SpawnEnemyImpact(hit, 1);
-                    SpawnDecal(hit);
-                }
-                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Wood"))
-                {
-                    SpawnEnemyImpact(hit, 2);
-                    SpawnDecal(hit);
-                }
-                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Stone"))
-                {
-                    SpawnEnemyImpact(hit, 3);
-                    SpawnDecal(hit);
-                }
-                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Level"))
-                {
-                    SpawnEnemyImpact(hit, 4);
-                    SpawnDecal(hit);
-                }
-
-
-            }
-            else
-            {
-                targetPoint = rayOrigin + rayDirection * 100f;
-            }
-
-            Vector3 direction = (targetPoint - muzzle.position).normalized;
-            Quaternion bulletRotation = Quaternion.LookRotation(direction);
-
-            ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, bulletRotation);
-            ObjectPoolController.Instance.GetBulletCaseFromPool(ejection.position, ejection.rotation);
-        }
-        else if (!isReloading && maxAmmo > 0)
-        {
-
-            StartCoroutine(Reload());
-        }
-        else if (currentMagazine < 0)
+        if (currentMagazine <= 0)
         {
             animations.UpdateShooting(false);
+            if (!isReloading && maxAmmo > 0)
+            {
+                StartCoroutine(Reload());
+                return;
+            }
+        }
+
+        //actually consume ammo first
+        currentMagazine--;
+        UpdateAmmoUI();
+
+        //visuals/effects
+        animations.UpdateShooting(true);
+        animations.ShootOnceGunAnimation();
+        PlayMuzzleFlash();
+        shakeCameraEffect.Shake();
+        
+
+        Camera cam = Camera.main;
+        Vector3 cameraOrigin = cam.transform.position;
+        Vector3 cameraForwardDirection = cam.transform.forward;
+
+        bool cameraHitFound = Physics.Raycast(cameraOrigin, cameraForwardDirection, out RaycastHit cameraHit, range, hitMask);
+
+        // Compute actual shot direction from muzzle with spread
+        Vector3 baseDirection = cameraHitFound ? (cameraHit.point - muzzle.position).normalized : cam.transform.forward;
+        Vector3 shotDir = ApplySpread(baseDirection, spreadAngle);
+
+        // Muzzle raycast: this is what actually gets hit/damaged
+        Vector3 visualTarget = muzzle.position + shotDir * range;
+        if (Physics.Raycast(muzzle.position, shotDir, out RaycastHit muzzleHit, range, hitMask))
+        {
+            HandleHit(muzzleHit);
+            visualTarget = muzzleHit.point;
+        }
+        else
+        {
+            // no hit, set target point far away for visuals
+
+        }
+
+        // Minor anti-camera-cheat: if camera pointed at a collider but muzzle is blocked
+        if (cameraHitFound)
+        {
+            float distToCameraHit = Vector3.Distance(muzzle.position, cameraHit.point);
+            if (Physics.Raycast(muzzle.position, (cameraHit.point - muzzle.position).normalized, out RaycastHit verify, distToCameraHit, hitMask))
+            {
+                if (verify.collider != cameraHit.collider)
+                {
+                    // there's something between muzzle and camera target; we already used muzzleHit for damage
+                    // camera target is blocked from muzzle — do not give any special treatment
+                }
+            }
+        }
+
+        // Get bullet from pool and tell it the target, Spawn visual projectile (tracer)
+        GameObject bulletObj = ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, Quaternion.LookRotation(shotDir));
+        if (bulletObj != null)
+        {
+            Bullet b = bulletObj.GetComponent<Bullet>();
+            if (b != null) b.SetTarget(visualTarget);
+        }
+
+        // shell ejection
+        ObjectPoolController.Instance.GetBulletCaseFromPool(ejection.position, ejection.rotation);
+    }
+
+    private Vector3 ApplySpread(Vector3 forward, float angleDegrees)
+    {
+        if (angleDegrees <= 0f) return forward;
+        // Convert cone angle to tangent to offset by x/y in camera space
+        float angleRad = Mathf.Deg2Rad * angleDegrees;
+        float tan = Mathf.Tan(angleRad);
+
+        // build local basis for the forward vector
+        Vector3 up = Vector3.up;
+        if (Mathf.Abs(Vector3.Dot(forward, up)) > 0.999f) up = Vector3.forward; // avoid degenerate cross
+        Vector3 right = Vector3.Normalize(Vector3.Cross(up, forward));
+        up = Vector3.Normalize(Vector3.Cross(forward, right));
+
+        // pick random point inside circle scaled by tan(angle)
+        Vector2 rnd = Random.insideUnitCircle * tan;
+        Vector3 perturbed = (forward + right * rnd.x + up * rnd.y).normalized;
+        return perturbed;
+        /*
+        float a = Random.Range(0f, angleDegrees);
+        float b = Random.Range(0f, 360f);
+        // offset by a small random rotation around a random axis
+        Quaternion rot = Quaternion.AngleAxis(a, Random.onUnitSphere) * Quaternion.AngleAxis(b, Random.onUnitSphere);
+        Vector3 dir = rot * forward;
+        return dir.normalized;*/
+    }
+
+
+
+    private void HandleHit(RaycastHit hit)
+    {
+        // decide effects & damage by layer/hitbox
+        if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Hitboxes"))
+        {
+            Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
+            if (enemy != null)
+            {
+                float finalDamage = CalculateDamage(hit.collider);
+                enemy.Damage(finalDamage);
+            }
+            SpawnEnemyImpact(hit, 0);
+        }
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Metal"))
+        {
+            SpawnEnemyImpact(hit, 1);
+            SpawnDecal(hit);
+        }
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Wood"))
+        {
+            SpawnEnemyImpact(hit, 2);
+            SpawnDecal(hit);
+        }
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Stone"))
+        {
+            SpawnEnemyImpact(hit, 3);
+            SpawnDecal(hit);
+        }
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Level"))
+        {
+            SpawnEnemyImpact(hit, 4);
+            SpawnDecal(hit);
+        }
+    }
+
+    private float CalculateDamage(Collider c)
+    {
+        string name = c.gameObject.name;
+        switch (name)
+        {
+            case "HeadHitbox": return bulletDamage * 2f;
+            case "ChestHitbox": return bulletDamage;
+            case "SpineHitbox": return bulletDamage;
+            default: return bulletDamage * 0.5f;
         }
     }
 
@@ -305,13 +388,14 @@ public class Gun : MonoBehaviour
         animations.UpdateReloading(false);
         UpdateAmmoUI();
     }
+
     IEnumerator BurstFire()
     {
         canFire = false;
 
         for (int i = 0; i < burstCount; i++)
         {
-            CreateBullet();
+            DoShoot();
             yield return new WaitForSeconds(burstFireCooldown);
             animations.UpdateShooting(false);
         }
