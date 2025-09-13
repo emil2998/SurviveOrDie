@@ -26,9 +26,10 @@ public class Inventory : MonoBehaviour
 
         woodText.text = "Wood:" + WoodAmount.ToString();
     }
-    private void AddWood()
+    private void AddWood(float amount)
     {
-        WoodAmount++;
+
+        WoodAmount += Mathf.RoundToInt(amount);
         woodText.text = "Wood:" + WoodAmount.ToString();
     }
     private void OnTriggerEnter(Collider other)
@@ -75,7 +76,7 @@ public class Inventory : MonoBehaviour
                 gun.AddAmmoFromPickup(pickup.Amount);
                 break;
             case Pickup.PickupType.Wood:
-                AddWood();
+                AddWood(pickup.Amount);
                 break;
         }
 

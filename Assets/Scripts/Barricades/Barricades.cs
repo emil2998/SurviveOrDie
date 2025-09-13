@@ -1,4 +1,5 @@
 
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,16 +16,30 @@ public class Barricades : MonoBehaviour
     [SerializeField] private TMP_Text barricadeText;
     private bool canBuildBarricade;
     [SerializeField] private GameObject canvasBarricade;
-
+    [SerializeField] private GameObject navMeshObstacle;
+    private bool barricadeActive;
     private Inventory inventoryCache;
+    private bool isInBarricadeRange;
+
+    [SerializeField] private float barricadeActiveTimer = 15f;
     private void Awake()
     {
         inventoryCache = FindAnyObjectByType<Inventory>();
     }
     private void Start()
     {
+        ResetConditions();
+    }
+
+    private void ResetConditions()
+    {
+        barricadeActive = false;
+        normalBarricade.SetActive(false);
+        greenBarricade.SetActive(false);
+        redBarricade.SetActive(false);
         barricadeText.text = string.Empty;
         canBuildBarricade = false;
+        navMeshObstacle.SetActive(false);
     }
 
     private void Update()
@@ -41,16 +56,29 @@ public class Barricades : MonoBehaviour
     }
     private void BuildBarricade()
     {
+        
         greenBarricade.SetActive(false);
         redBarricade.SetActive(false);
         normalBarricade.SetActive(true);
         currentHealthNormalBarricade = maxHealthNormalBarricade;
         inventoryCache.SpendWood(requiredWoodForBarricade);
+        barricadeText.text = string.Empty;
+        barricadeActive=true;
+        navMeshObstacle.SetActive(true);
+        StartCoroutine(DeactiveBarricade());
+        
+    }
+
+
+    private IEnumerator DeactiveBarricade()
+    {
+        yield return new WaitForSeconds(barricadeActiveTimer);
+        ResetConditions();
     }
 
     public void PlayerBuildInput(InputAction.CallbackContext context)
     {
-        if (context.performed && canBuildBarricade)
+        if (context.performed && canBuildBarricade && !barricadeActive)
         {
            BuildBarricade();
         }
@@ -66,9 +94,16 @@ public class Barricades : MonoBehaviour
             normalBarricade.SetActive(false);
         }
     }
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        isInBarricadeRange = true;
+    }
     private void OnTriggerStay(Collider other)
     {
-        if(other.gameObject.TryGetComponent(out Enemy enemy))
+        
+        if (other.gameObject.TryGetComponent(out Enemy enemy))
         {
             DealDamage(25f);
         }
@@ -79,13 +114,13 @@ public class Barricades : MonoBehaviour
                 inventoryCache = inventory;
             }
          
-            if (inventory.WoodAmount >= requiredWoodForBarricade && currentHealthNormalBarricade <= 0)
+            if (inventory.WoodAmount >= requiredWoodForBarricade && !barricadeActive)
             {
                 greenBarricade.SetActive(true);
                 redBarricade.SetActive(false);
                 canBuildBarricade = true;
             }
-            else if (inventory.WoodAmount < requiredWoodForBarricade && currentHealthNormalBarricade <= 0)
+            else if (inventory.WoodAmount < requiredWoodForBarricade && !barricadeActive)
             {
                 redBarricade.SetActive(true);
                 greenBarricade.SetActive(false);
@@ -103,7 +138,7 @@ public class Barricades : MonoBehaviour
                 greenBarricade.SetActive(false);
                 redBarricade.SetActive(false);
                 canBuildBarricade = false;
-                
+                isInBarricadeRange = false;
                 UpdateBarricadeUI();
         }            
     }
@@ -113,15 +148,14 @@ public class Barricades : MonoBehaviour
         {
             barricadeText.text = "Press B to build barricade.";
         }
-        else if(!canBuildBarricade)
+        if(!canBuildBarricade)
         {
             barricadeText.text = "Not enough wood for barricade.";
         }
-        else
+        if (!isInBarricadeRange || barricadeActive)
         {
             barricadeText.text = string.Empty;
-        }
-       
+        }     
 
     }
 
