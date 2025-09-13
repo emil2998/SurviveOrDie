@@ -199,6 +199,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""BuildBarricade"",
+                    ""type"": ""Button"",
+                    ""id"": ""032bbf55-6c6e-401e-9146-307e59b9b5fb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -377,6 +386,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""Pickup"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b5f5e410-049d-4afb-b55d-0d2a2974d979"",
+                    ""path"": ""<Keyboard>/b"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""BuildBarricade"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -397,6 +417,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Gameplay_ReloadWeapon = m_Gameplay.FindAction("ReloadWeapon", throwIfNotFound: true);
         m_Gameplay_PauseGame = m_Gameplay.FindAction("PauseGame", throwIfNotFound: true);
         m_Gameplay_Pickup = m_Gameplay.FindAction("Pickup", throwIfNotFound: true);
+        m_Gameplay_BuildBarricade = m_Gameplay.FindAction("BuildBarricade", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -489,6 +510,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_ReloadWeapon;
     private readonly InputAction m_Gameplay_PauseGame;
     private readonly InputAction m_Gameplay_Pickup;
+    private readonly InputAction m_Gameplay_BuildBarricade;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -548,6 +570,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Gameplay/Pickup".
         /// </summary>
         public InputAction @Pickup => m_Wrapper.m_Gameplay_Pickup;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/BuildBarricade".
+        /// </summary>
+        public InputAction @BuildBarricade => m_Wrapper.m_Gameplay_BuildBarricade;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -610,6 +636,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Pickup.started += instance.OnPickup;
             @Pickup.performed += instance.OnPickup;
             @Pickup.canceled += instance.OnPickup;
+            @BuildBarricade.started += instance.OnBuildBarricade;
+            @BuildBarricade.performed += instance.OnBuildBarricade;
+            @BuildBarricade.canceled += instance.OnBuildBarricade;
         }
 
         /// <summary>
@@ -657,6 +686,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Pickup.started -= instance.OnPickup;
             @Pickup.performed -= instance.OnPickup;
             @Pickup.canceled -= instance.OnPickup;
+            @BuildBarricade.started -= instance.OnBuildBarricade;
+            @BuildBarricade.performed -= instance.OnBuildBarricade;
+            @BuildBarricade.canceled -= instance.OnBuildBarricade;
         }
 
         /// <summary>
@@ -781,5 +813,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPickup(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "BuildBarricade" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBuildBarricade(InputAction.CallbackContext context);
     }
 }

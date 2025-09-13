@@ -4,10 +4,14 @@ using UnityEngine;
 public class Pickup : MonoBehaviour
 {
     public bool CanPickup { get; private set; }
+    public int Amount { get; private set; }
     [SerializeField] private TMP_Text pickupText;
     [SerializeField] private GameObject pickupTextObject;
-
+    [SerializeField] private PickupType type;
     private PlayerHP player;
+    [SerializeField] private int amountReplenished = 25;
+
+    public enum PickupType { Food, Water, Ammo , Wood }
 
     private void Awake()
     {
@@ -15,6 +19,7 @@ public class Pickup : MonoBehaviour
     }
     private void Start()
     {
+        Amount = amountReplenished;
         CanPickup = false;
         UpdatePickupUI();
     }
@@ -39,7 +44,10 @@ public class Pickup : MonoBehaviour
             UpdatePickupUI();
         }
     }
-
+    public PickupType GetTypeOfPickup()
+    {
+        return type;
+    }
     private void UpdatePickupUI() {
 
         if (CanPickup)

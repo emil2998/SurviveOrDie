@@ -65,6 +65,12 @@ public class Gun : MonoBehaviour
         UpdateAmmoUI();
     }
 
+    public void AddAmmoFromPickup(int ammo)
+    {
+        maxAmmo += ammo;
+        UpdateAmmoUI();
+    }
+
     private void PlayMuzzleFlash()
     {
         if (muzzleFlash == null) return;
@@ -313,7 +319,7 @@ public class Gun : MonoBehaviour
 
     private void HandleHit(RaycastHit hit)
     {
-        Debug.Log($"Hit object: {hit.collider.name}, layer: {hit.collider.gameObject.layer} ({LayerMask.LayerToName(hit.collider.gameObject.layer)})");
+     
 
         // decide effects & damage by layer/hitbox
         if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Hitboxes"))
@@ -341,7 +347,7 @@ public class Gun : MonoBehaviour
             SpawnEnemyImpact(hit, 3);
             SpawnDecal(hit);
         }
-        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Default"))
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Terrain"))
         {
             SpawnEnemyImpact(hit, 4);
             SpawnDecal(hit);

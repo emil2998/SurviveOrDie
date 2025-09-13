@@ -14,7 +14,7 @@ public class EnemySpawner : MonoBehaviour
     private void Start()
     {
         spawnTimer = spawnInterval;
-        waveText.text = "Wave: " + waveCount.ToString();
+        waveText.text = "Wave: " + waveCount.ToString() + "Enemies left: "+ enemyCount.ToString();
     }
     private void Update()
     {

@@ -11,6 +11,13 @@ public class RotateCanvas : MonoBehaviour
 
     private void Update()
     {
-        healthCanvas.transform.LookAt(player.gameObject.transform.position);
+        Vector3 direction = player.transform.position - healthCanvas.transform.position;
+        direction.y = 0;
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            healthCanvas.transform.rotation = Quaternion.LookRotation(direction);
+        }
+ 
     }
 }
