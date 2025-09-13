@@ -43,9 +43,11 @@ public class ObjectPoolController : MonoBehaviour
     
     private void InitializeEnemyPool()
     {
+        
         for (int i = 0; i < enemyPoolSize; i++)
         {
-            GameObject obj = Instantiate(enemyPrefab, spawnLocationEnemy += (Vector3.right*2), enemyParent.rotation);
+            Vector3 randomOffset = new(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
+            GameObject obj = Instantiate(enemyPrefab, spawnLocationEnemy += randomOffset, enemyParent.rotation);
             obj.transform.SetParent(enemyParent);          
             obj.SetActive(false);
             enemyPooledObjects.Add(obj);

@@ -9,12 +9,12 @@ public class EnemySpawner : MonoBehaviour
     private float spawnTimer;
     private int waveCount=0;
     private int enemyCount=0;
-   // [SerializeField] private TMP_Text waveText;
+    [SerializeField] private TMP_Text waveText;
 
     private void Start()
     {
         spawnTimer = spawnInterval;
-       // waveText.text = "Wave: " + waveCount.ToString();
+        waveText.text = "Wave: " + waveCount.ToString();
     }
     private void Update()
     {
@@ -31,7 +31,8 @@ public class EnemySpawner : MonoBehaviour
                 
                 foreach (Transform spawn in spawnPoint)
                 {
-                    GameObject enemyObject = ObjectPoolController.Instance.GetEnemyFromPool(spawn.position, spawn.rotation);
+                    Vector3 randomOffset = new(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
+                    GameObject enemyObject = ObjectPoolController.Instance.GetEnemyFromPool(spawn.position+=randomOffset, spawn.rotation);
                     EnemyMovement enemyMovement = enemyObject.GetComponentInChildren<EnemyMovement>();
                     enemyMovement.playerTarget = playerTarget;
                     Enemy enemy = enemyMovement.gameObject.GetComponentInChildren<Enemy>();
@@ -39,7 +40,7 @@ public class EnemySpawner : MonoBehaviour
                     enemyCount++;
                 }
                 waveCount++;
-               // waveText.text = "Wave: " + waveCount.ToString();
+                waveText.text = "Wave: " + waveCount.ToString();
                 
             }
             spawnTimer = spawnInterval;

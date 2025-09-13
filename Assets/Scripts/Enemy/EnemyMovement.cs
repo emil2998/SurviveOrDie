@@ -1,141 +1,297 @@
-/*using UnityEngine;
-
-public class EnemyMovement : MonoBehaviour
-{
-    [HideInInspector] public Transform playerTarget;
-
-    [SerializeField] private float[] movementSpeedList;
-    [SerializeField] private Transform enemyRoot;
-    private Rigidbody enemyRigidbody;
-
-    private EnemyAnimations enemyAnimations;
-    private int finalSpeedIndex;
-    private void Awake()
-    {
-        enemyRigidbody = GetComponent<Rigidbody>();
-        enemyAnimations = GetComponent<EnemyAnimations>();
-    }
-
-
-    private void OnEnable()
-    {
-        UpdateAnimations();
-    }
-    private void Update()
-    {
-        enemyRoot.LookAt(playerTarget.position);
-    }
-
-    private void UpdateAnimations()
-    {
-        finalSpeedIndex = Random.Range(0, 3);
-        switch (finalSpeedIndex)
-        {
-            //crawl
-            case 0:
-                enemyAnimations.UpdateCrawl(true);
-                break;
-            case 1:
-                enemyAnimations.UpdateWalking(true);
-                //walk
-                break;
-            //run
-            case 2:
-                enemyAnimations.UpdateRunning(true);
-                break;
-
-        }
-    }
-
-    private void MoveEnemy()
-    {
-        //  Vector3 direction = (playerTarget.position - enemyRoot.position).normalized;
-        // enemyRigidbody.MovePosition(enemyRoot.position + movementSpeedList[finalSpeedIndex] * Time.fixedDeltaTime * direction);
-        Vector3 direction = (playerTarget.position - enemyRoot.position).normalized;
-        Vector3 velocity = direction * movementSpeedList[finalSpeedIndex];
-        velocity.y = enemyRigidbody.linearVelocity.y; // preserve vertical physics
-        enemyRigidbody.linearVelocity = velocity;
-    }
-
-    private void FixedUpdate()
-    {
-        MoveEnemy();
-    }
-}*/
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(NavMeshAgent))]
 public class EnemyMovement : MonoBehaviour
 {
-    [HideInInspector] public Transform playerTarget;
+    public Transform playerTarget;
 
-    [SerializeField] private float[] movementSpeedList;
-    [SerializeField] private Transform enemyRoot; // just for rotating visuals
+    [Header("Movement Settings")]
+    [SerializeField] private float[] movementSpeedList; // [0] walk, [1] run (optional)
+    [SerializeField] private Transform enemyRoot;
+    [SerializeField] private float attackDistance = 1.2f;    // distance at which we start attacking
+    [SerializeField] private float detectionRange = 10f;    // detection radius to start chasing
+    [SerializeField] private float waitBeforeChase = 1f;    // wait time after losing the player from attack range
+    [SerializeField] private float roamRadius = 8f;         // roaming radius around spawn
+    [SerializeField] private float roamInterval = 4f;       // how often to pick a roam destination
+    [SerializeField] private float roamIdleTime = 2f;       // idle time when a roam destination is reached
+
+    // small buffer to avoid flip-flopping around the attack threshold
+    [SerializeField] private float attackExitBuffer = 0.2f;
 
     private NavMeshAgent agent;
     private EnemyAnimations enemyAnimations;
-    private int finalSpeedIndex;
 
+    private float walkSpeed = 1.5f;
+    private float runSpeed = 3.5f;
 
-    private Vector3 currentOffset;
-    private float repathTimer;
+    private Vector3 spawnPosition;
+    private float roamTimer;
+    private float roamIdleTimer;
+    private float waitTimer;
+
+    private enum State { Roaming, Chasing, Attacking, Waiting }
+    private State state = State.Roaming;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         enemyAnimations = GetComponent<EnemyAnimations>();
-        agent.updateRotation = false;
+        agent.updateRotation = false;   // we rotate visuals manually
+        agent.updatePosition = true;
+
+        agent.autoBraking = true;
+        agent.acceleration = 20f;
+        agent.angularSpeed = 720f;
+
+        // read speeds (if provided)
+        if (movementSpeedList != null && movementSpeedList.Length >= 2)
+        {
+            walkSpeed = movementSpeedList[0];
+            runSpeed = movementSpeedList[1];
+        }
+        else if (movementSpeedList != null && movementSpeedList.Length == 1)
+        {
+            walkSpeed = movementSpeedList[0];
+            runSpeed = walkSpeed * 2f;
+        }
+
+        agent.speed = walkSpeed;
+        spawnPosition = transform.position;
     }
 
     private void OnEnable()
     {
-        PickRandomSpeed();
+        StartRoam();
     }
 
     private void Update()
     {
-        if (playerTarget != null)
+        // If no player target, only roam.
+        if (playerTarget == null)
         {
-            repathTimer -= Time.deltaTime;
-            if (repathTimer <= 0f)
-            {
-                currentOffset = Random.insideUnitCircle.normalized * 2f;// random circle around player
-                repathTimer = 0.3f; // pick new offset every 1.5s
-            }
-     
-            Vector3 targetPos = playerTarget.position + new Vector3(currentOffset.x, 0, currentOffset.y);
-            agent.SetDestination(targetPos);
+            if (state != State.Roaming) StartRoam();
+            DoRoamUpdate();
+            RotateTowards(agent.velocity);
+            return;
+        }
 
-            //agent.SetDestination(playerTarget.position);
+        // horizontal-only vector to player
+        Vector3 toPlayer = playerTarget.position - transform.position;
+        toPlayer.y = 0f;
+        float distToPlayer = toPlayer.magnitude;
 
-            // smoothly rotate mesh toward movement direction
-            if (agent.desiredVelocity.sqrMagnitude > 0.1f)
+
+        // --- WAITING ---
+        if (state == State.Waiting)
+        {
+            waitTimer -= Time.deltaTime;
+            if (waitTimer <= 0f)
             {
-                Quaternion targetRot = Quaternion.LookRotation(agent.desiredVelocity.normalized);
-                enemyRoot.rotation = Quaternion.Slerp(enemyRoot.rotation, targetRot, Time.deltaTime * 10f);
+                if (distToPlayer <= detectionRange)
+                    StartChase();
+                else
+                    StartRoam();
+            }
+            return;
+        }
+
+        // --- DETECTION LOGIC ---
+        // If inside detection range -> handle chase/attack logic
+        if (distToPlayer <= detectionRange)
+        {
+
+            // Chase if roaming
+            if (state == State.Roaming)
+            {
+                StartChase();
+            }
+                
+
+            // Make sure agent stoppingDistance matches attackDistance target
+            agent.stoppingDistance = attackDistance + 0.05f;
+
+            // ATTACK: 
+            if (distToPlayer <= attackDistance)
+            {
+                if (state != State.Attacking)
+                    StartAttack();
+                // once attacking, nothing else should override animations or movement this frame
+                return;
             }
 
-            if (Vector3.Distance(transform.position, playerTarget.position) < agent.stoppingDistance)
+            // LEAVE ATTACK RANGE -> WAIT BEFORE CHASING
+            if (state == State.Attacking && distToPlayer > attackDistance + attackExitBuffer)
             {
-                agent.isStopped = true;
-                enemyAnimations.UpdateScreaming(true);
+                StartWaiting();
+                return;
             }
-            else
+
+            // CHASE
+            if (state == State.Chasing)
             {
                 agent.isStopped = false;
+                agent.SetDestination(playerTarget.position);
+           
             }
         }
+        else // player left detectionRange -> go back to roam
+        {
+            if (state != State.Roaming)
+                StartRoam();
+        }
+
+        // --- ROAMING ---
+        if (state == State.Roaming)
+            DoRoamUpdate();
+
+        // --- ROTATION ---
+        if (state == State.Chasing || state == State.Roaming)
+            RotateTowards(agent.desiredVelocity);
+        else if (state == State.Attacking)
+            FacePlayerWhileAttacking();
     }
 
-    private void PickRandomSpeed()
+    #region State transitions
+    private void StartRoam()
     {
-        finalSpeedIndex = Random.Range(0, movementSpeedList.Length);
-        agent.speed = movementSpeedList[finalSpeedIndex];
+        state = State.Roaming;
+        agent.speed = walkSpeed;
+        agent.isStopped = false;
+        agent.stoppingDistance = 0f;
+        enemyAnimations.UpdateWalking(true);
+        enemyAnimations.UpdateRunning(false);
+        enemyAnimations.UpdateAttacking(false);
 
-        switch (finalSpeedIndex)
+        // desync roaming start times so not all enemies move together
+        roamTimer = Random.Range(0f, roamInterval);
+        roamIdleTimer = 0f;
+        isRoamIdle = false;
+
+        PickRoamDestination();
+    }
+
+    private void StartChase()
+    {
+        state = State.Chasing;
+        agent.speed = runSpeed;
+        agent.isStopped = false;
+        agent.stoppingDistance = attackDistance + 0.05f;
+        enemyAnimations.UpdateWalking(false);
+        enemyAnimations.UpdateRunning(true);
+        enemyAnimations.UpdateAttacking(false);
+    }
+
+    private void StartAttack()
+    {
+        state = State.Attacking;
+        agent.isStopped = true;
+        agent.ResetPath();
+        agent.velocity = Vector3.zero; // stop residual movement
+        enemyAnimations.UpdateRunning(false);
+        enemyAnimations.UpdateWalking(false);
+        enemyAnimations.UpdateAttacking(true);
+        // NOTE: put actual damage/attack coroutine/callback here if needed
+    }
+
+    private void StartWaiting()
+    {
+        // only transition into Waiting from Attacking (prevents spamming)
+        state = State.Waiting;
+        waitTimer = waitBeforeChase;
+        agent.isStopped = true;
+        enemyAnimations.UpdateAttacking(false);
+        enemyAnimations.UpdateRunning(false);
+        enemyAnimations.UpdateWalking(false);
+    }
+    #endregion
+
+    #region Roaming
+    private bool isRoamIdle = false;
+    private void DoRoamUpdate()
+    {
+        if (isRoamIdle)
         {
-            case 0: enemyAnimations.UpdateWalking(true); break;
-            case 1: enemyAnimations.UpdateRunning(true); break;
+            roamIdleTimer -= Time.deltaTime;
+            if (roamIdleTimer <= 0f)
+            {
+                isRoamIdle = false;
+                PickRoamDestination();
+                roamTimer = roamInterval;
+            }
+            return;
+        }
+
+        roamTimer -= Time.deltaTime;
+
+        // pick new roam dest when timer expires or agent finished previous path
+        if (roamTimer <= 0f || !agent.hasPath)
+        {
+            PickRoamDestination();
+            roamTimer = roamInterval;
+        }
+
+        // If agent thinks it's at destination -> idle
+        if (!agent.pathPending && !agent.hasPath)
+        {
+            StartRoamIdle();
+        }
+        else if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
+        {
+            StartRoamIdle();
         }
     }
+
+    private void StartRoamIdle()
+    {
+        isRoamIdle = true;
+        roamIdleTimer = roamIdleTime;
+        agent.isStopped = true;
+        enemyAnimations.UpdateWalking(false);
+    }
+
+    private void PickRoamDestination()
+    {
+        // Try a few times to find a valid point on NavMesh
+        for (int i = 0; i < 6; i++)
+        {
+            Vector3 rnd = spawnPosition + Random.insideUnitSphere * roamRadius;
+            rnd.y = spawnPosition.y + 1f;
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(rnd, out hit, roamRadius + 2f, NavMesh.AllAreas))
+            {
+                agent.isStopped = false;
+                agent.SetDestination(hit.position);
+                enemyAnimations.UpdateWalking(true);
+                isRoamIdle = false;
+                return;
+            }
+        }
+        // if we failed to find a point, try again next frame
+    }
+    #endregion
+
+    #region Helpers
+    private void RotateTowards(Vector3 velocity)
+    {
+        Vector3 v = velocity;
+        v.y = 0f;
+        if (v.sqrMagnitude < 0.01f) return;
+        enemyRoot.rotation = Quaternion.Slerp(enemyRoot.rotation, Quaternion.LookRotation(v.normalized), Time.deltaTime * 10f);
+    }
+
+    private void FacePlayerWhileAttacking()
+    {
+        Vector3 toPlayer = playerTarget.position - enemyRoot.position;
+        toPlayer.y = 0f;
+        if (toPlayer.sqrMagnitude > 0.001f)
+            enemyRoot.rotation = Quaternion.Slerp(
+                enemyRoot.rotation,
+                Quaternion.LookRotation(toPlayer.normalized),
+                Time.deltaTime * 10f
+            );
+    }
+    #endregion
 }
+
+
