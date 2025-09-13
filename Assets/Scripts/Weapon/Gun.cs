@@ -208,8 +208,9 @@ public class Gun : MonoBehaviour
             if (!isReloading && maxAmmo > 0)
             {
                 StartCoroutine(Reload());
-                return;
+                
             }
+            return;
         }
 
         //actually consume ammo first
@@ -229,36 +230,53 @@ public class Gun : MonoBehaviour
 
         bool cameraHitFound = Physics.Raycast(cameraOrigin, cameraForwardDirection, out RaycastHit cameraHit, range, hitMask);
 
-        // Compute actual shot direction from muzzle with spread
+        // determine base direction (toward camera hit point if present, else camera forward)
         Vector3 baseDirection = cameraHitFound ? (cameraHit.point - muzzle.position).normalized : cam.transform.forward;
+        //apply spread
         Vector3 shotDir = ApplySpread(baseDirection, spreadAngle);
 
-        // Muzzle raycast: this is what actually gets hit/damaged
+
+        // muzzle raycast (what the bullet actually encounters)
+        bool muzzleHitFound = Physics.Raycast(muzzle.position, shotDir, out RaycastHit muzzleHit, range, hitMask);
+
+        // default visual target (far)
         Vector3 visualTarget = muzzle.position + shotDir * range;
-        if (Physics.Raycast(muzzle.position, shotDir, out RaycastHit muzzleHit, range, hitMask))
-        {
-            HandleHit(muzzleHit);
-            visualTarget = muzzleHit.point;
-        }
-        else
-        {
-            // no hit, set target point far away for visuals
 
-        }
-
-        // Minor anti-camera-cheat: if camera pointed at a collider but muzzle is blocked
+        // Strict anti-cheat:
+        // If camera hit something, verify muzzle can reach that camera-hit collider.
+        // If both hit same collider -> VALID camera+ muzzle hit => apply damage to that collider.
+        // Otherwise apply damage to what muzzle actually hit (obstruction).
         if (cameraHitFound)
         {
             float distToCameraHit = Vector3.Distance(muzzle.position, cameraHit.point);
-            if (Physics.Raycast(muzzle.position, (cameraHit.point - muzzle.position).normalized, out RaycastHit verify, distToCameraHit, hitMask))
-            {
-                if (verify.collider != cameraHit.collider)
+            bool verifyFound = Physics.Raycast(muzzle.position, (cameraHit.point - muzzle.position).normalized, out RaycastHit verify, distToCameraHit + 0.01f, hitMask);
+      
+                if (verifyFound && verify.collider == cameraHit.collider)
                 {
-                    // there's something between muzzle and camera target; we already used muzzleHit for damage
-                    // camera target is blocked from muzzle — do not give any special treatment
+                // camera and muzzle agree on the same collider -> apply damage/effects to that collider
+                HandleHit(verify);
+                visualTarget = verify.point;
+            }
+            else
+            {
+                // blocked: apply whatever muzzle hit (if any)
+                if (muzzleHitFound)
+                {
+                    HandleHit(muzzleHit);
+                    visualTarget = muzzleHit.point;
                 }
             }
         }
+        else
+        {
+            // camera did not hit anything -> fallback to muzzle result
+            if (muzzleHitFound)
+            {
+                HandleHit(muzzleHit);
+                visualTarget = muzzleHit.point;
+            }
+        }
+
 
         // Get bullet from pool and tell it the target, Spawn visual projectile (tracer)
         GameObject bulletObj = ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, Quaternion.LookRotation(shotDir));
@@ -288,16 +306,8 @@ public class Gun : MonoBehaviour
         // pick random point inside circle scaled by tan(angle)
         Vector2 rnd = Random.insideUnitCircle * tan;
         Vector3 perturbed = (forward + right * rnd.x + up * rnd.y).normalized;
-        return perturbed;
-        /*
-        float a = Random.Range(0f, angleDegrees);
-        float b = Random.Range(0f, 360f);
-        // offset by a small random rotation around a random axis
-        Quaternion rot = Quaternion.AngleAxis(a, Random.onUnitSphere) * Quaternion.AngleAxis(b, Random.onUnitSphere);
-        Vector3 dir = rot * forward;
-        return dir.normalized;*/
+        return perturbed;      
     }
-
 
 
     private void HandleHit(RaycastHit hit)

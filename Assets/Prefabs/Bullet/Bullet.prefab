@@ -80,7 +80,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 200
   maxLifetime: 3
-  bulletRoot: {fileID: 3624664103293301170}
+  arrivalDistance: 0.05
+  clearTrailOnEnable: 1
+  trail: {fileID: 7596533867807237225}
 --- !u!1 &5581807115211245341
 GameObject:
   m_ObjectHideFlags: 0
