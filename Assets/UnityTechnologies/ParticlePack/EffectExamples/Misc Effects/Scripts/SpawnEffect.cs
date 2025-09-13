@@ -43,4 +43,12 @@ public class SpawnEffect : MonoBehaviour {
         _renderer.material.SetFloat(shaderProperty, fadeIn.Evaluate( Mathf.InverseLerp(0, spawnEffectTime, timer)));
         
     }
+
+    void OnDestroy()
+    {
+        if (_renderer != null && _renderer.material != null)
+        {
+            Destroy(_renderer.material);
+        }
+    }
 }

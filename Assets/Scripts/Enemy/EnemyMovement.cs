@@ -49,8 +49,12 @@ public class EnemyMovement : MonoBehaviour
 
     private void MoveEnemy()
     {
+        //  Vector3 direction = (playerTarget.position - enemyRoot.position).normalized;
+        // enemyRigidbody.MovePosition(enemyRoot.position + movementSpeedList[finalSpeedIndex] * Time.fixedDeltaTime * direction);
         Vector3 direction = (playerTarget.position - enemyRoot.position).normalized;
-        enemyRigidbody.MovePosition(enemyRoot.position + movementSpeedList[finalSpeedIndex] * Time.fixedDeltaTime * direction);
+        Vector3 velocity = direction * movementSpeedList[finalSpeedIndex];
+        velocity.y = enemyRigidbody.linearVelocity.y; // preserve vertical physics
+        enemyRigidbody.linearVelocity = velocity;
     }
 
     private void FixedUpdate()

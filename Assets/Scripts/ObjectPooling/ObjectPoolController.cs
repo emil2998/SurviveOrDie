@@ -21,6 +21,9 @@ public class ObjectPoolController : MonoBehaviour
     [SerializeField] private GameObject bulletCase;
     [SerializeField] private Transform bulletCaseParent;
     List<GameObject> bulletCasePooledObjects = new();
+    private Vector3 spawnLocationEnemy;
+    private Vector3 spawnLocationBullet;
+    private Vector3 spawnLocationCase;
     private void Awake()
     {
         if (Instance == null)
@@ -30,6 +33,9 @@ public class ObjectPoolController : MonoBehaviour
     }
     private void Start()
     {
+        spawnLocationEnemy = enemyParent.position;
+        spawnLocationBullet = bulletParent.position;
+        spawnLocationCase = bulletCaseParent.position;
         InitializeEnemyPool();
         InitializeBulletPool();
         InitializeBulletCasePool();
@@ -39,7 +45,7 @@ public class ObjectPoolController : MonoBehaviour
     {
         for (int i = 0; i < enemyPoolSize; i++)
         {
-            GameObject obj = Instantiate(enemyPrefab, enemyParent.position, enemyParent.rotation);
+            GameObject obj = Instantiate(enemyPrefab, spawnLocationEnemy += (Vector3.right*2), enemyParent.rotation);
             obj.transform.SetParent(enemyParent);          
             obj.SetActive(false);
             enemyPooledObjects.Add(obj);
@@ -66,7 +72,7 @@ public class ObjectPoolController : MonoBehaviour
     {
         for (int i = 0; i < bulletPoolSize; i++)
         {
-            GameObject obj = Instantiate(bulletPrefab, bulletParent.position, bulletParent.rotation);  
+            GameObject obj = Instantiate(bulletPrefab, spawnLocationBullet += Vector3.right, bulletParent.rotation);  
             obj.transform.SetParent(bulletParent);
             obj.SetActive(false);
             bulletPooledObjects.Add(obj);
@@ -96,7 +102,7 @@ public class ObjectPoolController : MonoBehaviour
     {
         for (int i = 0; i < bulletCasePoolSize; i++)
         {
-            GameObject obj = Instantiate(bulletCase, bulletCaseParent.position, bulletCaseParent.rotation);
+            GameObject obj = Instantiate(bulletCase, spawnLocationCase += Vector3.right, bulletCaseParent.rotation);
             obj.transform.SetParent(bulletCaseParent);
             obj.SetActive(false);
             bulletCasePooledObjects.Add(obj);

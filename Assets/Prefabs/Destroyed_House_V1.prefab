@@ -823,3 +823,4 @@ MonoBehaviour:
   greenBarricade: {fileID: 2694084079736462946}
   redBarricade: {fileID: 4539187805375163162}
   normalBarricade: {fileID: 2898000935199034190}
+  maxHealthNormalBarricade: 0

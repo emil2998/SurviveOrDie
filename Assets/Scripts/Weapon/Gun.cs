@@ -67,7 +67,8 @@ public class Gun : MonoBehaviour
 
     private void PlayMuzzleFlash()
     {
-        if (muzzleFlash != null)
+        if (muzzleFlash == null) return;
+        if (!muzzleFlash.isPlaying)
         {
             muzzleFlash.Play();
         }

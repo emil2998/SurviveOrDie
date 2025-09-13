@@ -21,12 +21,6 @@ public class InGameUI : MonoBehaviour
         pausePanel.SetActive(false);
         isGamePaused = false;
     }
-
-    private void OnEnable()
-    {
-        mainMenuBtn.onClick.AddListener(ReturnToMainMenu);
-    }
-
     private void Update()
     {
         if (mouseLook.IsAiming && !isGamePaused)
@@ -48,7 +42,7 @@ public class InGameUI : MonoBehaviour
           PauseUnpause();
         }
     }
-    private void ReturnToMainMenu()
+    public void ReturnToMainMenu()
     {
         SceneManager.LoadScene(0);
     }
@@ -58,7 +52,7 @@ public class InGameUI : MonoBehaviour
         if (isGamePaused) { Time.timeScale = 0f; 
         pauseInfoText.text = string.Empty;
             pausePanel.SetActive(true);
-            Cursor.lockState = CursorLockMode.None;
+            Cursor.lockState = CursorLockMode.Confined;
 
         }
         else {  Time.timeScale = 1f;
@@ -66,10 +60,5 @@ public class InGameUI : MonoBehaviour
             pausePanel.SetActive(false);
             Cursor.lockState = CursorLockMode.Locked;
         }
-    }
-
-    private void OnDisable()
-    {
-        mainMenuBtn.onClick.RemoveListener(ReturnToMainMenu);
     }
 }
