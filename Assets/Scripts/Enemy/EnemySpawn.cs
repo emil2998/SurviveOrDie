@@ -23,6 +23,11 @@ public class EnemySpawner : MonoBehaviour
         Invoke(nameof(SpawnFirstWave), spawnDelay);
     }
 
+    public int GetCurrentWaveNumber()
+    {
+        return waveCount;
+    }
+
     private void SpawnFirstWave()
     {
         SpawnWave(numberOfEnemysSpawningNextWave);

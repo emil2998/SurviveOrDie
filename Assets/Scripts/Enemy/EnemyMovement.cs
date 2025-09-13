@@ -35,7 +35,7 @@ public class EnemyMovement : MonoBehaviour
     public enum State { Roaming, Chasing, Attacking, Waiting }
     private State state = State.Roaming;
 
-
+    private Coroutine screamingCoroutine;
     public float GetDamageAmount()
     {
         return enemyDamage;
@@ -190,6 +190,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void StartChase()
     {
+        StopScreaming();
         state = State.Chasing;
         agent.speed = runSpeed;
         agent.isStopped = false;
@@ -201,6 +202,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void StartAttack()
     {
+        StopScreaming();
         state = State.Attacking;
         agent.isStopped = true;
         agent.ResetPath();
@@ -213,6 +215,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void StartWaiting()
     {
+        StopScreaming();
         // only transition into Waiting from Attacking (prevents spamming)
         state = State.Waiting;
         waitTimer = waitBeforeChase;
@@ -266,8 +269,12 @@ public class EnemyMovement : MonoBehaviour
         agent.isStopped = true;
         enemyAnimations.UpdateWalking(false);
         // Play one-time scream animation when entering idle
-       
-        StartCoroutine(ScreamingAnimation());
+
+        if (screamingCoroutine != null)
+        {
+            StopCoroutine(screamingCoroutine);
+        }
+        screamingCoroutine = StartCoroutine(ScreamingAnimation());
     }
 
     private IEnumerator ScreamingAnimation()
@@ -275,6 +282,15 @@ public class EnemyMovement : MonoBehaviour
         yield return new WaitForSeconds(3f);
         enemyAnimations.UpdateScreaming(true);
         yield return new WaitForSeconds(2.8f);
+        enemyAnimations.UpdateScreaming(false);
+    }
+    private void StopScreaming()
+    {
+        if (screamingCoroutine != null)
+        {
+            StopCoroutine(screamingCoroutine);
+            screamingCoroutine = null;
+        }
         enemyAnimations.UpdateScreaming(false);
     }
 

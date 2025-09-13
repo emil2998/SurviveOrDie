@@ -57,5 +57,11 @@ public class Animations : MonoBehaviour
         animatorPlayer.SetFloat("ShootMultiplier", speed);
     }
 
+    public void UpdatePlayerDead(bool isDead)
+    {
+        animatorPlayer.SetBool("IsDead", isDead);
+    }
+
+
 
 }

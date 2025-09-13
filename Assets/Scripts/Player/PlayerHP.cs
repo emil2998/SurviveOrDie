@@ -8,7 +8,8 @@ public class PlayerHP : MonoBehaviour
     private float currentHealth;
 
     [SerializeField] private Image healthFill;
-
+    [SerializeField] private Animations animations;
+    [SerializeField] private InGameUI gameUI;
     private void Start()
     {
         currentHealth = maxHealth;
@@ -27,6 +28,8 @@ public class PlayerHP : MonoBehaviour
         if (currentHealth <= 0)
         {
             currentHealth = 0;
+            animations.UpdatePlayerDead(true);
+            gameUI.PlayerDead();
         }
         UpdateUI();
     }
