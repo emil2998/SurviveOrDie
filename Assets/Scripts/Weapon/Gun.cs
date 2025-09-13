@@ -334,7 +334,7 @@ public class Gun : MonoBehaviour
             SpawnEnemyImpact(hit, 2);
             SpawnDecal(hit);
         }
-        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Stone"))
+        else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Walls"))
         {
             SpawnEnemyImpact(hit, 3);
             SpawnDecal(hit);
