@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -5,50 +6,95 @@ public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private Transform playerTarget;
     [SerializeField] private Transform[] spawnPoint;
-    [SerializeField] private float spawnInterval = 10f;
-    private float spawnTimer;
+    [SerializeField] private float spawnDelay;
     private int waveCount=0;
-    private int enemyCount=0;
+    private int enemysAlive=0;
+    [SerializeField] private int numberOfEnemysSpawningFirstWave=4;
+    [SerializeField] private int numberOfEnemysSpawningIncrement = 4;
+    private int numberOfEnemysSpawningNextWave;
     [SerializeField] private TMP_Text waveText;
-
+    private bool waveCleared;
+    private bool isCoroutineRunning;
     private void Start()
     {
-        spawnTimer = spawnInterval;
-        waveText.text = "Wave: " + waveCount.ToString() + "Enemies left: "+ enemyCount.ToString();
+        waveCleared = false;
+        isCoroutineRunning = false;
+       
+        numberOfEnemysSpawningNextWave = numberOfEnemysSpawningFirstWave;
+        waveText.text = "First wave starting in " + spawnDelay.ToString() + " seconds";
+        Invoke(nameof(SpawnFirstWave), spawnDelay);
+      
+
+
+    }
+
+    private void SpawnFirstWave()
+    {
+        SpawnWave(numberOfEnemysSpawningNextWave);
+    }
+
+    private void UpdateUI()
+    {  
+            waveText.text = "Wave: " + waveCount.ToString() + " Enemies left: " + enemysAlive.ToString();         
+    }
+
+    private void CalculateNumberOfEnemiesSpawningNextWave()
+    {
+        numberOfEnemysSpawningNextWave += numberOfEnemysSpawningIncrement;
+    }
+
+    private IEnumerator WaveSpawnDelay()
+    {
+        isCoroutineRunning=true;
+        yield return new WaitForSeconds(spawnDelay);
+        waveCleared = false;
+        CalculateNumberOfEnemiesSpawningNextWave();
+        SpawnWave(numberOfEnemysSpawningNextWave);
+        isCoroutineRunning=false;   
+    }
+
+    private void SpawnWave(int amountOfEnemys)
+    {
+        for (int i = 0; i < amountOfEnemys; i++)
+        {
+            int randomSpawnIndex = Random.Range(0, spawnPoint.Length);
+            Debug.Log(spawnPoint.Length);
+            Vector3 randomPositionOffset = new(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
+            Debug.Log(spawnPoint[randomSpawnIndex].position);
+            GameObject enemyObject = ObjectPoolController.Instance.GetEnemyFromPool(spawnPoint[randomSpawnIndex].position += randomPositionOffset , spawnPoint[randomSpawnIndex].rotation);
+            EnemyMovement enemyMovement = enemyObject.GetComponent<EnemyMovement>();
+            enemyMovement.playerTarget = playerTarget;
+            Enemy enemy = enemyMovement.gameObject.GetComponent<Enemy>();
+            enemy.spawnerTarget = this;
+            enemysAlive++;
+        }
+        waveCount++;
+        UpdateUI();
     }
     private void Update()
     {
-        if (spawnTimer > 0)
+      if (waveCleared && !isCoroutineRunning)
         {
-            spawnTimer -= Time.deltaTime;
+            StartCoroutine(WaveSpawnDelay());
         }
-       
-        if (spawnTimer <= 0)
+        
+    }
+    private void FixedUpdate()
+    {
+        if (waveCleared)
         {
-            
-            if(enemyCount<= 0)
-            {
-                
-                foreach (Transform spawn in spawnPoint)
-                {
-                    Vector3 randomOffset = new(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
-                    GameObject enemyObject = ObjectPoolController.Instance.GetEnemyFromPool(spawn.position+=randomOffset, spawn.rotation);
-                    EnemyMovement enemyMovement = enemyObject.GetComponentInChildren<EnemyMovement>();
-                    enemyMovement.playerTarget = playerTarget;
-                    Enemy enemy = enemyMovement.gameObject.GetComponentInChildren<Enemy>();
-                    enemy.spawnerTarget = this;
-                    enemyCount++;
-                }
-                waveCount++;
-                waveText.text = "Wave: " + waveCount.ToString();
-                
-            }
-            spawnTimer = spawnInterval;
+            waveText.text = "Wave " + waveCount.ToString() + " cleared! Prepare for the next wave in " + spawnDelay.ToString() + " seconds.";
         }
     }
 
     public void EnemyKilled()
     {
-        enemyCount--;
+        enemysAlive--;
+        if (enemysAlive <= 0)
+        {
+            waveCleared = true;
+            enemysAlive = 0;
+        }
+        UpdateUI();
     }
 }

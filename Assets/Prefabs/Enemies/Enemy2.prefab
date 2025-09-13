@@ -1070,9 +1070,9 @@ MonoBehaviour:
   - 10
   enemyRoot: {fileID: 7575163700956111926}
   attackDistance: 1
-  detectionRange: 5
+  detectionRange: 20
   waitBeforeChase: 2
-  roamRadius: 25
+  roamRadius: 30
   roamInterval: 10
   roamIdleTime: 10
   attackExitBuffer: 0.2
