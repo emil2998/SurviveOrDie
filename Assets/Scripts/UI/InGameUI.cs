@@ -1,4 +1,6 @@
+using System.Collections;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -18,9 +20,12 @@ public class InGameUI : MonoBehaviour
     [SerializeField] private GameObject crosshairNormal;
     [SerializeField] private GameObject crosshairZoomed;
     [SerializeField] private EnemySpawner enemySpawner;
+
+    [SerializeField] private CinemachineCameraOffset cinemachineCameraOffset;
+    [SerializeField] private CinemachineCamera cinemachineCamera;
     private void Start()
     {
-        pauseInfoText.text = "Press P to pause game.";
+        pauseInfoText.text = "PRESS P TO PAUSE GAME.";
         inGamePanel.SetActive(true);
         pausePanel.SetActive(false);
         isGamePaused = false;
@@ -39,15 +44,31 @@ public class InGameUI : MonoBehaviour
             crosshairNormal.SetActive(true);
         }
     }
-
-    public void PlayerDead()
+    private IEnumerator ZoomOutOnDeath(Vector3 targetOffset, float duration)
     {
+        Vector3 startOffset = cinemachineCameraOffset.Offset;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            cinemachineCameraOffset.Offset = Vector3.Lerp(startOffset, targetOffset, t);
+           
+            yield return null;
+        }
+
+        cinemachineCameraOffset.Offset = targetOffset;
         Time.timeScale = 0f;
-        Cursor.lockState = CursorLockMode.Confined;
         inGamePanel.SetActive(false);
         pausePanel.SetActive(false);
         deathPanel.SetActive(true);
-        deathText.text = "You died! \n Waves survived: " + enemySpawner.GetCurrentWaveNumber().ToString();
+    }
+    public void PlayerDead()
+    {
+        StartCoroutine(ZoomOutOnDeath(new Vector3(0, 2, -6), 2f));
+        Cursor.lockState = CursorLockMode.Confined;  
+        deathText.text = "YOU DIED! \n WAVES SURVIVED: " + (enemySpawner.GetCurrentWaveNumber()-1).ToString();
     }
 
     public void PlayerPauseInput(InputAction.CallbackContext context)
@@ -71,7 +92,7 @@ public class InGameUI : MonoBehaviour
 
         }
         else {  Time.timeScale = 1f;
-            pauseInfoText.text = "Press P to pause game.";
+            pauseInfoText.text = "PRESS P TO PAUSE GAME.";
             pausePanel.SetActive(false);
             Cursor.lockState = CursorLockMode.Locked;
         }

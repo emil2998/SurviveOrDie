@@ -8,13 +8,14 @@ public class Inventory : MonoBehaviour
     [SerializeField] private ThirstAndHunger thirstAndHunger;
     [SerializeField] private Gun gun;
     public int WoodAmount {  get; private set; }
-
+    [SerializeField] private PlayerHP playerHP;
     [SerializeField] private TMP_Text woodText;
+
 
     private void Start()
     {
         WoodAmount = 0;
-        woodText.text = "Wood:" + WoodAmount.ToString();
+        woodText.text = "WOOD:" + WoodAmount.ToString();
     }
 
     public void SpendWood(int cost) 
@@ -24,13 +25,13 @@ public class Inventory : MonoBehaviour
             WoodAmount = 0;
         }
 
-        woodText.text = "Wood:" + WoodAmount.ToString();
+        woodText.text = "WOOD:" + WoodAmount.ToString();
     }
     private void AddWood(float amount)
     {
 
         WoodAmount += Mathf.RoundToInt(amount);
-        woodText.text = "Wood:" + WoodAmount.ToString();
+        woodText.text = "WOOD:" + WoodAmount.ToString();
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -68,9 +69,11 @@ public class Inventory : MonoBehaviour
         {
             case Pickup.PickupType.Food:
                 thirstAndHunger.Eat(pickup.Amount);
+                playerHP.Heal(pickup.GetHealAmount());
                 break;
             case Pickup.PickupType.Water:
                 thirstAndHunger.Drink(pickup.Amount);
+                playerHP.Heal(pickup.GetHealAmount());
                 break;
             case Pickup.PickupType.Ammo:
                 gun.AddAmmoFromPickup(pickup.Amount);
@@ -79,7 +82,6 @@ public class Inventory : MonoBehaviour
                 AddWood(pickup.Amount);
                 break;
         }
-
-        Destroy(pickup.gameObject);
+        pickup.spawner.OnPickupCollected(pickup.gameObject);
     }
 }

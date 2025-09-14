@@ -78,7 +78,6 @@ public class Barricades : MonoBehaviour
     {
         if (context.performed && canBuildBarricade && !barricadeActive)
         {
-            Debug.Log(true);
             BuildBarricade();
         }
 
@@ -145,11 +144,11 @@ public class Barricades : MonoBehaviour
     {
         if (canBuildBarricade)
         {
-            barricadeText.text = "Press B to build barricade.";
+            barricadeText.text = "PRESS B TO BUILD BARRICADE";
         }
         if(!canBuildBarricade)
         {
-            barricadeText.text = "Not enough wood for barricade.";
+            barricadeText.text = "NOT ENOUGH WOOD!";
         }
         if (!isInBarricadeRange || barricadeActive)
         {

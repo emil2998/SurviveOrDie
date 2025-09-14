@@ -19,7 +19,7 @@ public class EnemySpawner : MonoBehaviour
         waveCleared = false;
        
         numberOfEnemysSpawningNextWave = numberOfEnemysSpawningFirstWave;
-        waveText.text = "First wave starting in " + spawnDelay.ToString() + " seconds";
+        waveText.text = "FIRST WAVE STARTING IN " + spawnDelay.ToString() + " SECONDS";
         Invoke(nameof(SpawnFirstWave), spawnDelay);
     }
 
@@ -35,7 +35,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void UpdateUI()
     {  
-            waveText.text = "Wave: " + waveCount.ToString() + " Enemies left: " + enemysAlive.ToString();         
+            waveText.text = "WAVE: " + waveCount.ToString() + " ENEMIES LEFT: " + enemysAlive.ToString();         
     }
 
     private void CalculateNumberOfEnemiesSpawningNextWave()
@@ -82,7 +82,7 @@ public class EnemySpawner : MonoBehaviour
     {
         if (waveCleared)
         {
-            waveText.text = "Wave " + waveCount.ToString() + " cleared! Prepare for the next wave in " + spawnDelay.ToString() + " seconds.";
+            waveText.text = "WAVE " + waveCount.ToString() + " CLEARED! PREPARE FOR THE NEXT WAVE IN " + spawnDelay.ToString() + " SECONDS.";
         }
     }
 

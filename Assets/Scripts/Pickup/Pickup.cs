@@ -10,7 +10,8 @@ public class Pickup : MonoBehaviour
     [SerializeField] private PickupType type;
     private PlayerHP player;
     [SerializeField] private int amountReplenished = 25;
-
+    [SerializeField] private float healAmount = 10f;
+    [HideInInspector] public PickupSpawner spawner;
     public enum PickupType { Food, Water, Ammo , Wood }
 
     private void Awake()
@@ -48,11 +49,16 @@ public class Pickup : MonoBehaviour
     {
         return type;
     }
+
+    public float GetHealAmount()
+    {
+        return healAmount;  
+    }
     private void UpdatePickupUI() {
 
         if (CanPickup)
         {
-            pickupText.text = "Press E to pickup item.";
+            pickupText.text = "PRESS E TO PAUSE GAME";
         }
         else
         {

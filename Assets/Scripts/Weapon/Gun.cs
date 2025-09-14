@@ -46,6 +46,8 @@ public class Gun : MonoBehaviour
 
     [SerializeField] private TMP_Text ammoText;
 
+    [SerializeField] private TMP_Text firemodeText;
+
     [SerializeField] private ReloadCircle circle;
 
     [SerializeField] private GameObject decalPrefab; // prefab must contain a SpriteRenderer (no collider)
@@ -63,6 +65,7 @@ public class Gun : MonoBehaviour
         canFire = true;
         isShooting = false;
         UpdateAmmoUI();
+        UpdateFiremodeUI();
     }
 
     public void AddAmmoFromPickup(int ammo)
@@ -110,11 +113,30 @@ public class Gun : MonoBehaviour
         }
 
     }
+
+    private void UpdateFiremodeUI()
+    {
+        if(fireMode == FireMode.SingleFire)
+        {
+            firemodeText.text = "MODE: SINGLE";
+        }
+        else if (fireMode == FireMode.BurstFire)
+        {
+            firemodeText.text = "MODE: BURST";
+        }
+        else if (fireMode == FireMode.RapidFire)
+        {
+            firemodeText.text = "MODE: RAPID";
+        }
+
+
+    }
     public void ChangeFireModeToSingleFire(InputAction.CallbackContext context)
     {
         if (context.performed && !isShooting)
         {
             fireMode = FireMode.SingleFire;
+            UpdateFiremodeUI();
         }
     }
 
@@ -123,6 +145,7 @@ public class Gun : MonoBehaviour
         if (context.performed && !isShooting)
         {
             fireMode = FireMode.BurstFire;
+            UpdateFiremodeUI();
         }
     }
 
@@ -131,6 +154,7 @@ public class Gun : MonoBehaviour
         if (context.performed && !isShooting)
         {
             fireMode = FireMode.RapidFire;
+            UpdateFiremodeUI();
         }
     }
 

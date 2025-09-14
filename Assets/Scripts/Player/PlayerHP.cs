@@ -29,9 +29,14 @@ public class PlayerHP : MonoBehaviour
         {
             currentHealth = 0;
             animations.UpdatePlayerDead(true);
-            gameUI.PlayerDead();
+            ShowDeathScreen();
         }
         UpdateUI();
+    }
+
+    private void ShowDeathScreen()
+    {
+        gameUI.PlayerDead();
     }
 
     public void Heal(float healAmount)
