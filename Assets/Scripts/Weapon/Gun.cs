@@ -22,7 +22,7 @@ public class Gun : MonoBehaviour
     [SerializeField] private int burstCount = 3;
     [SerializeField] private float range = 100f;
 
-    [SerializeField][Range(0f, 10f)] private float spreadAngle = 1f; // degrees
+    [SerializeField][Range(0f, 5f)] private float spreadAngle = 1f; // degrees
     [SerializeField] private float bulletDamage = 25f;
 
     [SerializeField] private Transform muzzle;
@@ -137,6 +137,7 @@ public class Gun : MonoBehaviour
         {
             fireMode = FireMode.SingleFire;
             UpdateFiremodeUI();
+            spreadAngle = 0.5f;
         }
     }
 
@@ -146,6 +147,7 @@ public class Gun : MonoBehaviour
         {
             fireMode = FireMode.BurstFire;
             UpdateFiremodeUI();
+            spreadAngle = 1f;
         }
     }
 
@@ -155,6 +157,7 @@ public class Gun : MonoBehaviour
         {
             fireMode = FireMode.RapidFire;
             UpdateFiremodeUI();
+            spreadAngle = 2f;
         }
     }
 
@@ -197,17 +200,18 @@ public class Gun : MonoBehaviour
             case FireMode.SingleFire:
                 HandleSingleFire();
                 animations.SetShootMultiplier(1.2f / singleFireCooldown);
+              
 
                 break;
             case FireMode.RapidFire:
                 HandleRapidFire();
                 animations.SetShootMultiplier(1.2f / rapidFireCooldown);
-
+               
                 break;
             case FireMode.BurstFire:
                 HandleBurstFire();
                 animations.SetShootMultiplier(1.2f / burstFireCooldown);
-
+         
                 break;
             default:
                 Debug.LogError("Invalid firemode");
@@ -264,8 +268,12 @@ public class Gun : MonoBehaviour
         // determine base direction (toward camera hit point if present, else camera forward)
         Vector3 baseDirection = cameraHitFound ? (cameraHit.point - muzzle.position).normalized : cam.transform.forward;
         //apply spread
+        Debug.Log(spreadAngle);
         Vector3 shotDir = ApplySpread(baseDirection, spreadAngle);
 
+        Debug.DrawRay(muzzle.position, shotDir * 10f, Color.red, 0.5f);
+        float angle = Vector3.Angle(baseDirection, shotDir);
+        Debug.Log($"spreadAngle (deg): {spreadAngle:F2} | shotOffsetAngle: {angle:F2}");
 
         // muzzle raycast (what the bullet actually encounters)
         bool muzzleHitFound = Physics.Raycast(muzzle.position, shotDir, out RaycastHit muzzleHit, range, hitMask);
@@ -277,38 +285,71 @@ public class Gun : MonoBehaviour
         // If camera hit something, verify muzzle can reach that camera-hit collider.
         // If both hit same collider -> VALID camera+ muzzle hit => apply damage to that collider.
         // Otherwise apply damage to what muzzle actually hit (obstruction).
-        if (cameraHitFound)
+        /* if (cameraHitFound)
+         {
+             float distToCameraHit = Vector3.Distance(muzzle.position, cameraHit.point);
+             bool verifyFound = Physics.Raycast(muzzle.position, (cameraHit.point - muzzle.position).normalized, out RaycastHit verify, distToCameraHit + 0.01f, hitMask);
+
+                 if (verifyFound && verify.collider == cameraHit.collider)
+                 {
+                 // camera and muzzle agree on the same collider -> apply damage/effects to that collider
+                 HandleHit(verify);
+                 visualTarget = verify.point;
+             }
+             else
+             {
+                 // blocked: apply whatever muzzle hit (if any)
+                 if (muzzleHitFound)
+                 {
+                     HandleHit(muzzleHit);
+                     visualTarget = muzzleHit.point;
+                 }
+             }
+         }
+         else
+         {
+             // camera did not hit anything -> fallback to muzzle result
+             if (muzzleHitFound)
+             {
+                 HandleHit(muzzleHit);
+                 visualTarget = muzzleHit.point;
+             }
+         }*/
+        bool shotRayHit = Physics.Raycast(muzzle.position, shotDir, out RaycastHit shotHit, range, hitMask);
+        if (cameraHitFound && shotRayHit && shotHit.collider == cameraHit.collider)
         {
-            float distToCameraHit = Vector3.Distance(muzzle.position, cameraHit.point);
-            bool verifyFound = Physics.Raycast(muzzle.position, (cameraHit.point - muzzle.position).normalized, out RaycastHit verify, distToCameraHit + 0.01f, hitMask);
-      
-                if (verifyFound && verify.collider == cameraHit.collider)
-                {
-                // camera and muzzle agree on the same collider -> apply damage/effects to that collider
-                HandleHit(verify);
-                visualTarget = verify.point;
-            }
-            else
-            {
-                // blocked: apply whatever muzzle hit (if any)
-                if (muzzleHitFound)
-                {
-                    HandleHit(muzzleHit);
-                    visualTarget = muzzleHit.point;
-                }
-            }
+            // shot direction hits the same collider as camera aim -> accept shotHit
+            HandleHit(shotHit);
+            visualTarget = shotHit.point;
         }
         else
         {
-            // camera did not hit anything -> fallback to muzzle result
-            if (muzzleHitFound)
+            // If the shot ray hit something (obstruction or intended), use that.
+            if (shotRayHit)
             {
-                HandleHit(muzzleHit);
-                visualTarget = muzzleHit.point;
+                HandleHit(shotHit);
+                visualTarget = shotHit.point;
+            }
+            else
+            {
+                // shot ray didn't hit anything.
+                // Optionally, if camera found something but shot missed (due to spread), do NOT apply the camera hit.
+                // This preserves spread behavior (i.e., bullets can miss even if camera aimed at target).
+                // If you *want* camera-assisted aim (so camera makes shots "snap" to target when close),
+                // you can add an angle tolerance check here (see notes below).
+                if (cameraHitFound)
+                {
+                    // OPTIONAL: fallback to camera hit only if muzzle can reach camera target (unspread direction)
+                    float distToCameraHit = Vector3.Distance(muzzle.position, cameraHit.point);
+                    if (!Physics.Raycast(muzzle.position, (cameraHit.point - muzzle.position).normalized, distToCameraHit + 0.01f, hitMask))
+                    {
+                        // nothing between muzzle and camera hit -> you may choose to accept camera hit,
+                        // but this ignores spread and will look like "laser" — so I'm NOT accepting it here.
+                    }
+                    // leaving visualTarget as muzzle.position + shotDir * range (no hit)
+                }
             }
         }
-
-
         // Get bullet from pool and tell it the target, Spawn visual projectile (tracer)
         GameObject bulletObj = ObjectPoolController.Instance.GetBulletFromPool(muzzle.position, Quaternion.LookRotation(shotDir));
         if (bulletObj != null)
@@ -323,6 +364,7 @@ public class Gun : MonoBehaviour
 
     private Vector3 ApplySpread(Vector3 forward, float angleDegrees)
     {
+        /*
         if (angleDegrees <= 0f) return forward;
         // Convert cone angle to tangent to offset by x/y in camera space
         float angleRad = Mathf.Deg2Rad * angleDegrees;
@@ -337,7 +379,27 @@ public class Gun : MonoBehaviour
         // pick random point inside circle scaled by tan(angle)
         Vector2 rnd = Random.insideUnitCircle * tan;
         Vector3 perturbed = (forward + right * rnd.x + up * rnd.y).normalized;
-        return perturbed;      
+        return perturbed;    */
+
+        if (angleDegrees <= 0f) return forward.normalized;
+
+        // convert max angle to radians
+        float maxAngleRad = Mathf.Deg2Rad * angleDegrees;
+
+        // uniform sampling on a cone:
+        // choose cos(theta) uniformly between cos(maxAngle) and 1
+        float cosTheta = Random.Range(Mathf.Cos(maxAngleRad), 1f);
+        float sinTheta = Mathf.Sqrt(1f - cosTheta * cosTheta);
+        float phi = Random.Range(0f, Mathf.PI * 2f);
+
+        // direction in local space where forward is (0,0,1)
+        Vector3 localDir = new Vector3(Mathf.Cos(phi) * sinTheta, Mathf.Sin(phi) * sinTheta, cosTheta);
+
+        // rotate localDir so that its 'forward' aligns with the provided forward vector
+        Quaternion rot = Quaternion.FromToRotation(Vector3.forward, forward.normalized);
+        Vector3 worldDir = rot * localDir;
+
+        return worldDir.normalized;
     }
 
 

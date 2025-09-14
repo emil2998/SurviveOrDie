@@ -236,6 +236,7 @@ GameObject:
   - component: {fileID: 652764475767221933}
   - component: {fileID: 7890810234915335872}
   - component: {fileID: 5151377718199453235}
+  - component: {fileID: 5464850752073046451}
   m_Layer: 0
   m_Name: BeerBottle
   m_TagString: Untagged
@@ -301,6 +302,18 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 20
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5464850752073046451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539814268791822891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e826d747770e4034f9b1d5025d409712, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotatePickup
 --- !u!1 &2702358468439329734
 GameObject:
   m_ObjectHideFlags: 0

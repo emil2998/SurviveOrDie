@@ -17537,7 +17537,7 @@ MonoBehaviour:
   burstDelay: 1
   burstCount: 3
   range: 100
-  spreadAngle: 1
+  spreadAngle: 0.5
   bulletDamage: 25
   muzzle: {fileID: 6420924605136515421}
   ejection: {fileID: 5585968156949328591}
