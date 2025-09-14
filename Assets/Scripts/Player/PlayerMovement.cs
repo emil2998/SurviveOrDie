@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,6 +29,11 @@ public class PlayerMovement : MonoBehaviour
 
     private MouseLook mouseLook;
 
+    [Header("Footstep Settings")]
+    [SerializeField] private float stepInterval = 0.5f; // time between steps
+    [SerializeField] private string[] footstepSounds;
+
+    private float stepTimer;
     private void Awake()
     {
         characterController = GetComponentInParent<CharacterController>();
@@ -47,6 +53,22 @@ public class PlayerMovement : MonoBehaviour
         CalculateMovementSpeed();
         PlayerMove();
         UpdateAnimations();
+
+        // handle footsteps
+        if (characterController.isGrounded && moveInput.magnitude > 0.1f)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f)
+            {
+                int randomIndex = UnityEngine.Random.Range(0, footstepSounds.Length );
+                AudioManager.Instance.PlayAtPosition(footstepSounds[randomIndex], transform.position);
+                stepTimer = stepInterval * (IsRunning ? 0.6f : 1f); // faster when running
+            }
+        }
+        else
+        {
+            stepTimer = 0f; // reset when not moving
+        }
     }
 
     private void UpdateAnimations()

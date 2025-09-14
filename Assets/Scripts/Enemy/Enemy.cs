@@ -52,7 +52,7 @@ public class Enemy : MonoBehaviour
             capsuleCollider.enabled = false;
            
             enemyMovement.IsDead = true;
-            enemyAnimations.UpdateDeath(true);
+            enemyAnimations.UpdateDeath(true, transform);
             spawnerTarget.EnemyKilled();
             StartCoroutine(DelayDespawn());
         }

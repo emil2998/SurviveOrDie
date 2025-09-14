@@ -176,9 +176,9 @@ public class EnemyMovement : MonoBehaviour
         agent.speed = walkSpeed;
         agent.isStopped = false;
         agent.stoppingDistance = 0f;
-        enemyAnimations.UpdateWalking(true);
-        enemyAnimations.UpdateRunning(false);
-        enemyAnimations.UpdateAttacking(false);
+        enemyAnimations.UpdateWalking(true, transform);
+        enemyAnimations.UpdateRunning(false, transform);
+        enemyAnimations.UpdateAttacking(false, transform);
 
         // desync roaming start times so not all enemies move together
         roamTimer = Random.Range(0f, roamInterval);
@@ -195,9 +195,9 @@ public class EnemyMovement : MonoBehaviour
         agent.speed = runSpeed;
         agent.isStopped = false;
         agent.stoppingDistance = attackDistance + 0.05f;
-        enemyAnimations.UpdateWalking(false);
-        enemyAnimations.UpdateRunning(true);
-        enemyAnimations.UpdateAttacking(false);
+        enemyAnimations.UpdateWalking(false, transform);
+        enemyAnimations.UpdateRunning(true, transform);
+        enemyAnimations.UpdateAttacking(false, transform);
     }
 
     private void StartAttack()
@@ -207,9 +207,9 @@ public class EnemyMovement : MonoBehaviour
         agent.isStopped = true;
         agent.ResetPath();
         agent.velocity = Vector3.zero; // stop residual movement
-        enemyAnimations.UpdateRunning(false);
-        enemyAnimations.UpdateWalking(false);
-        enemyAnimations.UpdateAttacking(true);
+        enemyAnimations.UpdateRunning(false, transform);
+        enemyAnimations.UpdateWalking(false, transform);
+        enemyAnimations.UpdateAttacking(true, transform);
         // NOTE: put actual damage/attack coroutine/callback here if needed
     }
 
@@ -220,9 +220,9 @@ public class EnemyMovement : MonoBehaviour
         state = State.Waiting;
         waitTimer = waitBeforeChase;
         agent.isStopped = true;
-        enemyAnimations.UpdateAttacking(false);
-        enemyAnimations.UpdateRunning(false);
-        enemyAnimations.UpdateWalking(false);
+        enemyAnimations.UpdateAttacking(false, transform);
+        enemyAnimations.UpdateRunning(false, transform);
+        enemyAnimations.UpdateWalking(false, transform);
     }
     #endregion
 
@@ -267,7 +267,7 @@ public class EnemyMovement : MonoBehaviour
         isRoamIdle = true;
         roamIdleTimer = roamIdleTime;
         agent.isStopped = true;
-        enemyAnimations.UpdateWalking(false);
+        enemyAnimations.UpdateWalking(false, transform);
         // Play one-time scream animation when entering idle
 
         if (screamingCoroutine != null)
@@ -280,9 +280,9 @@ public class EnemyMovement : MonoBehaviour
     private IEnumerator ScreamingAnimation()
     {
         yield return new WaitForSeconds(3f);
-        enemyAnimations.UpdateScreaming(true);
+        enemyAnimations.UpdateScreaming(true, transform);
         yield return new WaitForSeconds(2.8f);
-        enemyAnimations.UpdateScreaming(false);
+        enemyAnimations.UpdateScreaming(false, transform);
     }
     private void StopScreaming()
     {
@@ -291,7 +291,7 @@ public class EnemyMovement : MonoBehaviour
             StopCoroutine(screamingCoroutine);
             screamingCoroutine = null;
         }
-        enemyAnimations.UpdateScreaming(false);
+        enemyAnimations.UpdateScreaming(false, transform);
     }
 
     private void PickRoamDestination()
@@ -306,7 +306,7 @@ public class EnemyMovement : MonoBehaviour
             {
                 agent.isStopped = false;
                 agent.SetDestination(hit.position);
-                enemyAnimations.UpdateWalking(true);
+                enemyAnimations.UpdateWalking(true, transform);
                 isRoamIdle = false;
                 return;
             }

@@ -10,6 +10,8 @@ public class PlayerHP : MonoBehaviour
     [SerializeField] private Image healthFill;
     [SerializeField] private Animations animations;
     [SerializeField] private InGameUI gameUI;
+    [SerializeField] private string playerDeath= "DeathPlayer";
+    [SerializeField] private string healthLow= "HealthLow";
     private void Start()
     {
         currentHealth = maxHealth;
@@ -25,11 +27,19 @@ public class PlayerHP : MonoBehaviour
     public void DealDamage(float damage)
     {
         currentHealth -= damage;
+
+        if(currentHealth <= 25f)
+        {
+            AudioManager.Instance.PlayAtPosition(healthLow, transform.position);
+        }
         if (currentHealth <= 0)
         {
             currentHealth = 0;
             animations.UpdatePlayerDead(true);
+            
             ShowDeathScreen();
+            AudioManager.Instance.PlayAtPosition(playerDeath, transform.position);
+
         }
         UpdateUI();
     }

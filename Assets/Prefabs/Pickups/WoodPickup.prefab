@@ -310,7 +310,7 @@ MonoBehaviour:
   pickupText: {fileID: 2090203349603678362}
   pickupTextObject: {fileID: 2872976092176056185}
   type: 3
-  amountReplenished: 2
+  amountReplenished: 4
   healAmount: 10
   spawner: {fileID: 0}
 --- !u!114 &-8493542196735224654

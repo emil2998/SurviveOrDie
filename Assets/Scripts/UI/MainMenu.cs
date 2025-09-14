@@ -6,21 +6,32 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private Button playBtn;
     [SerializeField] private Button creditsBtn;
+    [SerializeField] private Button optionsBtn;
     [SerializeField] private Button exitBtn;
     [SerializeField] private Button returnBtn;
+    [SerializeField] private Button returnOptionsBtn;
 
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private GameObject optionsPanel;
 
     private void OnEnable()
     {
         playBtn.onClick.AddListener(Play);
         creditsBtn.onClick.AddListener(Credits);
+        optionsBtn.onClick.AddListener(Options);
         exitBtn.onClick.AddListener(Exit);
         returnBtn.onClick.AddListener(ReturnToMainMenu);
+        returnOptionsBtn.onClick.AddListener(ReturnToMainMenu);
 
         mainMenuPanel.SetActive(true);
         creditsPanel.SetActive(false);
+    }
+
+    private void Options()
+    {
+        mainMenuPanel.SetActive(false);
+        optionsPanel.SetActive(true);
     }
 
     private void Play()
@@ -39,6 +50,7 @@ public class MainMenu : MonoBehaviour
     {
         mainMenuPanel.SetActive(true);
         creditsPanel.SetActive(false);
+        optionsPanel.SetActive(false);
     }
 
     private void Exit()
@@ -46,11 +58,4 @@ public class MainMenu : MonoBehaviour
         Application.Quit();
     }
 
-    private void OnDisable()
-    {
-        playBtn.onClick.RemoveListener(Play);
-        creditsBtn.onClick.RemoveListener(Credits);
-        exitBtn.onClick.RemoveListener(Exit);
-        returnBtn.onClick.RemoveListener(ReturnToMainMenu);
-    }
 }
