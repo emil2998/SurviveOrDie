@@ -27,6 +27,9 @@ public class EnemyMovement : MonoBehaviour
     private float walkSpeed = 1.5f;
     private float runSpeed = 3.5f;
 
+    private bool hasAttacked;
+    private bool couroutineAttackDelayStarted;
+
     private Vector3 spawnPosition;
     private float roamTimer;
     private float roamIdleTimer;
@@ -40,9 +43,9 @@ public class EnemyMovement : MonoBehaviour
     {
         return enemyDamage;
     }
-    public State GetCurrentState()
+    public bool GetCurrentState()
     {
-        return state;
+        return hasAttacked;
     }
     private void Awake()
     {
@@ -73,6 +76,8 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnEnable()
     {
+        couroutineAttackDelayStarted = false;
+        hasAttacked = false;
         IsDead = false;
         StartRoam();
 
@@ -211,6 +216,26 @@ public class EnemyMovement : MonoBehaviour
         enemyAnimations.UpdateWalking(false, transform);
         enemyAnimations.UpdateAttacking(true, transform);
         // NOTE: put actual damage/attack coroutine/callback here if needed
+        Debug.Log("attack animation start");
+        if (!couroutineAttackDelayStarted)
+        {
+            couroutineAttackDelayStarted = true;
+            StartCoroutine(SyncAttackWithAnimation());
+        }       
+    }
+
+    private IEnumerator SyncAttackWithAnimation()
+    {
+        yield return new WaitForSeconds(0.4f);
+        hasAttacked=true;  
+        yield return new WaitForSeconds(0.8f);
+        hasAttacked = false;
+        yield return new WaitForSeconds(1.4f);
+        couroutineAttackDelayStarted = false;
+        if(state == State.Attacking)
+        {
+            StartCoroutine(SyncAttackWithAnimation());
+        }
     }
 
     private void StartWaiting()

@@ -269,12 +269,12 @@ public class Gun : MonoBehaviour
         // determine base direction (toward camera hit point if present, else camera forward)
         Vector3 baseDirection = cameraHitFound ? (cameraHit.point - muzzle.position).normalized : cam.transform.forward;
         //apply spread
-        Debug.Log(spreadAngle);
+       // Debug.Log(spreadAngle);
         Vector3 shotDir = ApplySpread(baseDirection, spreadAngle);
 
         Debug.DrawRay(muzzle.position, shotDir * 10f, Color.red, 0.5f);
         float angle = Vector3.Angle(baseDirection, shotDir);
-        Debug.Log($"spreadAngle (deg): {spreadAngle:F2} | shotOffsetAngle: {angle:F2}");
+        //Debug.Log($"spreadAngle (deg): {spreadAngle:F2} | shotOffsetAngle: {angle:F2}");
 
         // muzzle raycast (what the bullet actually encounters)
         bool muzzleHitFound = Physics.Raycast(muzzle.position, shotDir, out RaycastHit muzzleHit, range, hitMask);

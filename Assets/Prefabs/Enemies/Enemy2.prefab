@@ -1070,7 +1070,7 @@ MonoBehaviour:
   - 1.5
   - 10
   enemyRoot: {fileID: 7575163700956111926}
-  attackDistance: 1
+  attackDistance: 0.7
   detectionRange: 20
   waitBeforeChase: 2
   roamRadius: 30
@@ -1091,6 +1091,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimations
   enemyAnimator: {fileID: 1466412195249510250}
+  zombieDeadSound: ZombieDead
+  zombieScreaming: ZombieScreaming
+  zombieAttack1: ZombieAttack1
+  zombieAttack2: ZombieAttack2
+  zombieChase1: ZombieChase1
+  zombieChase2: ZombieChase2
+  zombieSteps1: ZombieSteps1
+  zombieSteps2: ZombieSteps2
+  zombieSteps3: ZombieSteps3
+  zombieSteps4: ZombieSteps4
 --- !u!195 &4779184586879140256
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1231,6 +1241,7 @@ Transform:
   m_Children:
   - {fileID: 497960737909792647}
   - {fileID: 8835771304304715738}
+  - {fileID: 914251334884926532}
   m_Father: {fileID: 1549702545642210425}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3708001286591472912
@@ -3031,6 +3042,59 @@ Transform:
   - {fileID: 1549702545642210425}
   m_Father: {fileID: 4430410581092001294}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8546558898377860531
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 914251334884926532}
+  - component: {fileID: 7200595925118056913}
+  m_Layer: 0
+  m_Name: AttackCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &914251334884926532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8546558898377860531}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.010305486, y: 0.0858735, z: -0.057157256, w: 0.99461186}
+  m_LocalPosition: {x: 0, y: 0.24821213, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7051477258849965946}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &7200595925118056913
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8546558898377860531}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.08
+  m_Center: {x: 0, y: 0.06, z: 0}
 --- !u!1 &8593050854848251925
 GameObject:
   m_ObjectHideFlags: 0

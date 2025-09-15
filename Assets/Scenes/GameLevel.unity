@@ -3894,8 +3894,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.5, z: 1}
+  m_Center: {x: 0, y: -0.3, z: 0}
 --- !u!1001 &282543063
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10068,7 +10068,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 90, y: 90, z: 90}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: -0.2}
+  m_AnchoredPosition: {x: -0, y: -0.121}
   m_SizeDelta: {x: 2, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &831740082
@@ -11070,19 +11070,6 @@ MonoBehaviour:
   gun: {fileID: 344766970512424382}
   playerHP: {fileID: 7617161733753500571}
   woodText: {fileID: 1079221943}
---- !u!114 &958393752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2793436477556361008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4131fa80fbaa15f47b747dce8eb66ed8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageTaken
-  playerHP: {fileID: 7617161733753500571}
 --- !u!4 &959070984 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4508696319873668, guid: 73767e07adddc394d82b994801f89bbb, type: 3}
@@ -15611,8 +15598,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.5, z: 1}
+  m_Center: {x: 0, y: -0.4, z: 0}
 --- !u!1 &1450376473
 GameObject:
   m_ObjectHideFlags: 0
@@ -17466,7 +17453,7 @@ MonoBehaviour:
   maxThirst: 100
   hungerDecreaseRate: 1
   thirstDecreaseRate: 1.5
-  damagePerSecond: 5
+  damagePerSecond: 1
   foodImage: {fileID: 715551522}
   waterImage: {fileID: 1335788456}
 --- !u!1 &1562170160
@@ -18603,8 +18590,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.5, z: 1}
+  m_Center: {x: 0, y: -0.4, z: 0}
 --- !u!1001 &1672465777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19903,8 +19890,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.5, z: 1}
+  m_Center: {x: 0, y: -0.5, z: 0}
 --- !u!1 &1813425353 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4539187805375163162, guid: 4f2c716a870ec5f4cad9957f0d575c73, type: 3}
@@ -23606,6 +23593,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5656162457600043388}
+  - component: {fileID: 5656162457600043390}
+  - component: {fileID: 5656162457600043389}
   m_Layer: 0
   m_Name: mixamorig:Spine
   m_TagString: Untagged
@@ -33767,7 +33756,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 1.7
-  m_Radius: 0.4
+  m_Radius: 0.25
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -34665,9 +34654,7 @@ GameObject:
   - component: {fileID: 1566807086128246004}
   - component: {fileID: 7741416360939774829}
   - component: {fileID: 98327690681955610}
-  - component: {fileID: 7709493444664066947}
   - component: {fileID: 958393751}
-  - component: {fileID: 958393752}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Player
@@ -37998,6 +37985,40 @@ Transform:
   - {fileID: 8062163871558762832}
   m_Father: {fileID: 2688814162339782474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5656162457600043389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1141256896463828570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4131fa80fbaa15f47b747dce8eb66ed8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageTaken
+  playerHP: {fileID: 7617161733753500571}
+--- !u!65 &5656162457600043390
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1141256896463828570}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 0.7, z: 0.3}
+  m_Center: {x: 0, y: 0.09, z: 0}
 --- !u!33 &5658846807952719003
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -39536,6 +39557,8 @@ MonoBehaviour:
   healthFill: {fileID: 2957933031506484709}
   animations: {fileID: 6696746858612054245}
   gameUI: {fileID: 7429241242992267293}
+  playerDeath: DeathPlayer
+  healthLow: HealthLow
 --- !u!222 &7633769412745467164
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -39592,29 +39615,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &7709493444664066947
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2793436477556361008}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7741416360939774829
 MonoBehaviour:
   m_ObjectHideFlags: 0

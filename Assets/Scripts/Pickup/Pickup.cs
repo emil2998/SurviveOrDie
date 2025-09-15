@@ -58,7 +58,7 @@ public class Pickup : MonoBehaviour
 
         if (CanPickup)
         {
-            pickupText.text = "PRESS E TO PAUSE GAME";
+            pickupText.text = "PRESS E TO PICK UP.";
         }
         else
         {
