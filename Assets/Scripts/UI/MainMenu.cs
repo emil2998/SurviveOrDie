@@ -7,25 +7,32 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button playBtn;
     [SerializeField] private Button creditsBtn;
     [SerializeField] private Button optionsBtn;
+    [SerializeField] private Button controlsBtn;
     [SerializeField] private Button exitBtn;
     [SerializeField] private Button returnBtn;
     [SerializeField] private Button returnOptionsBtn;
+    [SerializeField] private Button returnControlsBtn;
 
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private GameObject controlsPanel;
     [SerializeField] private GameObject optionsPanel;
 
     private void OnEnable()
     {
         playBtn.onClick.AddListener(Play);
         creditsBtn.onClick.AddListener(Credits);
+        controlsBtn.onClick.AddListener(Controls);
         optionsBtn.onClick.AddListener(Options);
         exitBtn.onClick.AddListener(Exit);
         returnBtn.onClick.AddListener(ReturnToMainMenu);
         returnOptionsBtn.onClick.AddListener(ReturnToMainMenu);
+        returnControlsBtn.onClick.AddListener(ReturnToMainMenu);
 
         mainMenuPanel.SetActive(true);
         creditsPanel.SetActive(false);
+        controlsPanel.SetActive(false);
+        optionsPanel.SetActive(false);
     }
 
     private void Options()
@@ -46,10 +53,17 @@ public class MainMenu : MonoBehaviour
         creditsPanel.SetActive(true);
     }
 
+    private void Controls()
+    {
+        mainMenuPanel.SetActive(false);
+        controlsPanel.SetActive(true);
+    }
+
     private void ReturnToMainMenu()
     {
         mainMenuPanel.SetActive(true);
         creditsPanel.SetActive(false);
+        controlsPanel.SetActive(false);
         optionsPanel.SetActive(false);
     }
 
