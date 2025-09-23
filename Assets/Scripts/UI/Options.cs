@@ -13,6 +13,7 @@ public class Options : MonoBehaviour
     {
         volumeSlider.value = PlayerPrefs.GetFloat("vol", volumeSlider.value);
         volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+        OnVolumeChanged(volumeSlider.value);
 
     }
 

@@ -61,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
             if (stepTimer <= 0f)
             {
                 int randomIndex = UnityEngine.Random.Range(0, footstepSounds.Length );
-                AudioManager.Instance.PlayAtPosition(footstepSounds[randomIndex], transform.position);
+                AudioManager.Instance.Play(footstepSounds[randomIndex], transform.position);
                 stepTimer = stepInterval * (IsRunning ? 0.6f : 1f); // faster when running
             }
         }

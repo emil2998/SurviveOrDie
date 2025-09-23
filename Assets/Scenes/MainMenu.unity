@@ -1047,7 +1047,6 @@ MonoBehaviour:
   musicPlaylist:
   - {fileID: 8300000, guid: 0edb252829879444cb67abeafe9ce8e3, type: 3}
   - {fileID: 8300000, guid: 8b10d51cf5b03a04ebf55abf1a1e6416, type: 3}
-  - {fileID: 8300000, guid: e09520fe86e837f4ab3a2236245d0a7e, type: 3}
 --- !u!4 &425887500
 Transform:
   m_ObjectHideFlags: 0

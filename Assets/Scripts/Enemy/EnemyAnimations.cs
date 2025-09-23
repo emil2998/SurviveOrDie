@@ -26,11 +26,11 @@ public class EnemyAnimations : MonoBehaviour
             int randomIndex = Random.Range(0, 2);
             if (randomIndex == 0)
             {
-                AudioManager.Instance.PlayAtPosition(zombieChase1, transform.position);
+                AudioManager.Instance.Play(zombieChase1, transform.position);
             }
             else
             {
-                AudioManager.Instance.PlayAtPosition(zombieChase2, transform.position);
+                AudioManager.Instance.Play(zombieChase2, transform.position);
             }
         }
    
@@ -45,10 +45,10 @@ public class EnemyAnimations : MonoBehaviour
             int randomIndex = Random.Range(0, 4);
             switch (randomIndex)
             {
-                case 0: AudioManager.Instance.PlayAtPosition(zombieSteps1, transform.position); break;
-                case 1: AudioManager.Instance.PlayAtPosition(zombieSteps2, transform.position); break;
-                case 2: AudioManager.Instance.PlayAtPosition(zombieSteps3, transform.position); break;
-                case 3: AudioManager.Instance.PlayAtPosition(zombieSteps4, transform.position); break;
+                case 0: AudioManager.Instance.Play(zombieSteps1, transform.position); break;
+                case 1: AudioManager.Instance.Play(zombieSteps2, transform.position); break;
+                case 2: AudioManager.Instance.Play(zombieSteps3, transform.position); break;
+                case 3: AudioManager.Instance.Play(zombieSteps4, transform.position); break;
             }
         }      
        
@@ -62,12 +62,12 @@ public class EnemyAnimations : MonoBehaviour
             int randomIndex = Random.Range(0, 2);
             if (randomIndex == 0)
             {
-                AudioManager.Instance.PlayAtPosition(zombieAttack1, transform.position);
+                AudioManager.Instance.Play(zombieAttack1, transform.position);
             }
             else
             {
 
-                AudioManager.Instance.PlayAtPosition(zombieAttack2, transform.position);
+                AudioManager.Instance.Play(zombieAttack2, transform.position);
             }
 
         }
@@ -79,14 +79,14 @@ public class EnemyAnimations : MonoBehaviour
     public void UpdateScreaming(bool isScreaming, Transform transform)
     {
         enemyAnimator.SetBool("IsScreaming", isScreaming);
-        if (isScreaming) { AudioManager.Instance.PlayAtPosition(zombieScreaming, transform.position); }
+        if (isScreaming) { AudioManager.Instance.Play(zombieScreaming, transform.position); }
        
     }
 
     public void UpdateDeath(bool isDead, Transform transform)
     {
         enemyAnimator.SetBool("IsDead", isDead);
-        if (isDead) { AudioManager.Instance.PlayAtPosition(zombieDeadSound, transform.position); }
+        if (isDead) { AudioManager.Instance.Play(zombieDeadSound, transform.position); }
 
        
     }

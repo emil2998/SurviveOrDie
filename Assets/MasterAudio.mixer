@@ -78,8 +78,8 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: af66ac4b47c45ba43bd461b49f37fcb3
   m_Children:
-  - {fileID: -8844842817930920848}
   - {fileID: -6828828644771863077}
+  - {fileID: -8844842817930920848}
   m_Volume: f47eebb4fe7569d469690fdb10a1002f
   m_Pitch: 8db7ac0defa55eb4eafc67857385e735
   m_Send: 00000000000000000000000000000000
@@ -112,7 +112,8 @@ AudioMixerSnapshotController:
   m_Name: Snapshot
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 6ff1b6590edd6044c835cb70d5b5738c
-  m_FloatValues: {}
+  m_FloatValues:
+    f47eebb4fe7569d469690fdb10a1002f: 0
   m_TransitionOverrides: {}
 --- !u!244 &821508778710234289
 AudioMixerEffectController:

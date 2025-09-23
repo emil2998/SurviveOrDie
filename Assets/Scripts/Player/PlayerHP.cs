@@ -12,6 +12,9 @@ public class PlayerHP : MonoBehaviour
     [SerializeField] private InGameUI gameUI;
     [SerializeField] private string playerDeath= "DeathPlayer";
     [SerializeField] private string healthLow= "HealthLow";
+    private bool isDead = false;
+    private bool playedLowHealthSound = false;
+    [SerializeField] private float lowHealthThreshold = 25f;
     private void Start()
     {
         currentHealth = maxHealth;
@@ -26,20 +29,29 @@ public class PlayerHP : MonoBehaviour
 
     public void DealDamage(float damage)
     {
+        if (isDead) return;
         currentHealth -= damage;
 
-        if(currentHealth <= 25f)
+
+        if (!playedLowHealthSound && currentHealth <= lowHealthThreshold && currentHealth > 0f)
         {
-            AudioManager.Instance.PlayAtPosition(healthLow, transform.position);
+            playedLowHealthSound = true;
+            AudioManager.Instance.Play(healthLow, transform.position);
         }
+
         if (currentHealth <= 0)
         {
             currentHealth = 0;
             animations.UpdatePlayerDead(true);
-            
+            isDead = true;
             ShowDeathScreen();
-            AudioManager.Instance.PlayAtPosition(playerDeath, transform.position);
+            AudioManager.Instance.Play(playerDeath, transform.position);
 
+        }
+
+        if (currentHealth > lowHealthThreshold)
+        {
+            playedLowHealthSound = false;
         }
         UpdateUI();
     }

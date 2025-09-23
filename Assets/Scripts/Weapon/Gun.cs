@@ -256,7 +256,7 @@ public class Gun : MonoBehaviour
         animations.UpdateShooting(true);
         animations.ShootOnceGunAnimation();
         PlayMuzzleFlash();
-        AudioManager.Instance.PlayAtPosition("Shooting", muzzle.position);
+        AudioManager.Instance.Play("Shooting", muzzle.position);
         shakeCameraEffect.Shake();
         
 
@@ -423,13 +423,13 @@ public class Gun : MonoBehaviour
         {
             SpawnEnemyImpact(hit, 1);
             SpawnDecal(hit);
-            AudioManager.Instance.PlayAtPosition("ImpactMetal", hit.collider.gameObject.transform.position);
+            AudioManager.Instance.Play("ImpactMetal", hit.collider.gameObject.transform.position);
         }
         else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Wood"))
         {
             SpawnEnemyImpact(hit, 2);
             SpawnDecal(hit);
-            AudioManager.Instance.PlayAtPosition("ImpactWood", hit.collider.gameObject.transform.position);
+            AudioManager.Instance.Play("ImpactWood", hit.collider.gameObject.transform.position);
         }
         else if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Level") || hit.collider.gameObject.layer == LayerMask.NameToLayer("Rocks"))
         {

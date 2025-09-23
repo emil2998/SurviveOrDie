@@ -36,7 +36,7 @@ public class AudioManager : MonoBehaviour
         musicSource.loop = false;
     }
 
-    // 🎵 Play music track
+    //  Play music track
     public void PlayMusic(int index)
     {
         if (index < 0 || index >= musicPlaylist.Count) return;
@@ -44,7 +44,7 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
 
-    // 🔊 Play one-shot SFX
+    // Play one-shot SFX
     public void Play(string soundName, Vector3 pos)
     {
         Sound s = sounds.Find(x => x.name == soundName);
@@ -70,7 +70,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // 🎚 Control master volume
+    //  Control master volume
     public void SetMasterVolume(float value)
     {
         float v = Mathf.Clamp(value, 0.0001f, 1f);
@@ -86,6 +86,5 @@ public void PlayAtPosition(string soundName, Vector3 position)
         else Debug.LogWarning("Sound not found: " + soundName);
     }
 
-    //AudioManager.Instance.Play("Gunshot");
-    //AudioManager.Instance.PlayAtPosition("Explosion", transform.position);
+   
 }
