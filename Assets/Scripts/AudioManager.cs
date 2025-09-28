@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
-
+    private int currentTrack;
     [System.Serializable]
     public class Sound
     {
@@ -23,7 +23,7 @@ public class AudioManager : MonoBehaviour
     public List<AudioClip> musicPlaylist;
     private AudioSource musicSource;
 
-    void Awake()
+    private void Awake()
     {
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
@@ -37,7 +37,7 @@ public class AudioManager : MonoBehaviour
     }
 
     //  Play music track
-    public void PlayMusic(int index)
+    private void PlayMusic(int index)
     {
         if (index < 0 || index >= musicPlaylist.Count) return;
         musicSource.clip = musicPlaylist[index];
@@ -60,7 +60,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    private int currentTrack = 0;
+    
     private void Update()
     {
         if (!musicSource.isPlaying && musicPlaylist.Count > 0)
