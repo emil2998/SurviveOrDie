@@ -5,7 +5,7 @@ This project is a Unity game developed as part of my master's thesis at [Univers
 
 ## License & Copyright
 
-Copyright (c) 2026 [YOUR FULL NAME]. All rights reserved.
+Copyright (c) 2026 [Emil Mihalić]. All rights reserved.
 
 This repository is publicly available for viewing and evaluation purposes.
 
