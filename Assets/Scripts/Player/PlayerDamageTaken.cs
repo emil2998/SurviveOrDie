@@ -5,10 +5,6 @@ public class PlayerDamageTaken : MonoBehaviour
 
     [SerializeField] private PlayerHP playerHP;
 
-    private void Start()
-    {
-        Debug.Log(this.gameObject.name);
-    }
     private void OnTriggerEnter(Collider other)
     {
         //if (other.gameObject.name == "RightHandHitboxForeArm")
@@ -19,7 +15,6 @@ public class PlayerDamageTaken : MonoBehaviour
             {
                 if (enemyMovement.GetCurrentState())
                 {
-                    Debug.Log("deal damage");
                     playerHP.DealDamage(enemyMovement.GetDamageAmount());
                 }
             }

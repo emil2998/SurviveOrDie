@@ -55,7 +55,6 @@ public class ThirstAndHunger : MonoBehaviour
         // check for damage
         if (currentHunger <= 0f || currentThirst <= 0f)
         {
-            Debug.Log("thirst and hunger damage");
             playerHP.DealDamage(damagePerSecond * Time.deltaTime);
 
         }
