@@ -16,6 +16,3 @@ in other projects without prior written permission from the copyright holder.
 Third-party assets, including models, animations, textures, audio,
 and other resources, remain the property of their respective owners
 and are subject to their original licenses and terms of use.
-
-If you are interested in using any part of the original source code,
-please contact the copyright holder for permission.
