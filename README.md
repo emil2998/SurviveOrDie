@@ -10,7 +10,11 @@ Survive increasingly difficult waves of zombies on a World War II beach battlefi
 
 ## Screenshots
 
-\<table>   \<tr>     \<td align="center" width="33%">       \<a href="[https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36](https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36)">         \<img src="[https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36](https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36)" width="100%" alt="Barricade System">       \</a>       \<br>       \*\*Barricade System\*\*     \</td>     \<td align="center" width="33%">       \<a href="[https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7](https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7)">         \<img src="[https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7](https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7)" width="100%" alt="Zombie Combat">       \</a>       \<br>       \*\*Zombie Combat\*\*     \</td>     \<td align="center" width="33%">       \<a href="[https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8](https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8)">         \<img src="[https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8](https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8)" width="100%" alt="Food and Water Resources">       \</a>       \<br>       \*\*Food and Water Resources\*\*     \</td>   \</tr> \</table>
+| Barricade System | Zombie Combat | Food and Water Resources |
+|:---:|:---:|:---:|
+| [![Barricade System](https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36)](https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36) | [![Zombie Combat](https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7)](https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7) | [![Food and Water Resources](https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8)](https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8) |
+
+
 
 ## Technical Features
 
@@ -57,9 +61,9 @@ Survive increasingly difficult waves of zombies on a World War II beach battlefi
 
 ## Download & Play
 
-[Download SurviveOrDie for Windows](https://github.com/USERNAME/REPOSITORY/releases/latest](https://github.com/emil2998/SurviveOrDie/releases/tag/v0.1.0-alpha-Windows)
+[Download SurviveOrDie for Windows](https://github.com/emil2998/SurviveOrDie/releases/tag/v0.1.0-alpha-Windows)
 
-Download the latest release, extract the ZIP archive, and run `SurviveOrDie.exe`.
+Download the ZIP archive, extract its contents, and run `SurviveOrDie.exe`.
 
 ## Contributors
 
