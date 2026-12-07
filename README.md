@@ -43,14 +43,12 @@ Survive increasingly difficult waves of zombies on a World War II beach battlefi
 - Integrated camera control and aiming zoom using Cinemachine.
 - Developed player and enemy animation systems.
 - Implemented object pooling for enemies, bullets, and shell casings.
-- Added a Game Over screen with an option to return to the main menu.
 
 ## Technologies & Tools
 
 - **Engine:** Unity 6
 - **Language:** C#
 - **Tools:** Visual Studio, Git
-- **Camera:** Cinemachine
 
 ## Platforms & Project Status
 
@@ -67,7 +65,7 @@ Character models, animations, and other visual assets were sourced from publicly
 
 ## License & Copyright
 
-Copyright (c) 2026 [Emil Mihalić]. All rights reserved.
+Copyright (c) 2026 Emil Mihalić. All rights reserved.
 
 This repository is publicly available for viewing and evaluation purposes.
 
