@@ -6,11 +6,35 @@ Survive increasingly difficult waves of zombies on a World War II beach battlefi
 
 ## Gameplay Video
 
-[Watch the Gameplay Video on YouTube](YOUTUBE_VIDEO_URL)
+[Watch the Gameplay Video on YouTube](https://youtu.be/dz8IBQektM4)
 
 ## Screenshots
 
-<!-- Add 3–4 screenshots showing gameplay, zombie combat, and barricades -->
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36">
+        <img src="https://github.com/user-attachments/assets/b235418d-b356-4f03-8b1d-f38ce3a23c36" width="100%" alt="Barricade System">
+      </a>
+      <br>
+      **Barricade System**
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7">
+        <img src="https://github.com/user-attachments/assets/23b370ba-03fb-42e2-b901-3475addbbfa7" width="100%" alt="Zombie Combat">
+      </a>
+      <br>
+      **Zombie Combat**
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/user-attachments/assets/ef816c6a-1518-4fcb-9894-045c0ee2b3b8">
+        <img src="https://github.com/user-attachments/assets/ef816c6a-1518-4f03-8b1d-f38ce3a23c36" width="100%" alt="Food and Water Resources">
+      </a>
+      <br>
+      **Food and Water Resources**
+    </td>
+  </tr>
+</table>
 
 ## Technical Features
 
