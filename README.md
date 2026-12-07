@@ -1,7 +1,6 @@
 # SurviveOrDie
 
-This project is a Unity game developed as part of my master's thesis at [University of Zagreb, Faculty of organization and informatics, Varaždin]. 
-
+This project is a Unity game developed as part of my master's thesis at [University of Zagreb, Faculty of organization and informatics, Varaždin](https://www.foi.unizg.hr/). 
 
 ## License & Copyright
 
