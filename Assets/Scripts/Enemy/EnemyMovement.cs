@@ -216,7 +216,6 @@ public class EnemyMovement : MonoBehaviour
         enemyAnimations.UpdateWalking(false, transform);
         enemyAnimations.UpdateAttacking(true, transform);
         // NOTE: put actual damage/attack coroutine/callback here if needed
-        Debug.Log("attack animation start");
         if (!couroutineAttackDelayStarted)
         {
             couroutineAttackDelayStarted = true;
